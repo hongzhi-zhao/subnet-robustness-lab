@@ -7,7 +7,7 @@ import json
 import os
 import sys
 
-from . import calibration, engine, report
+from . import calibration, engine, final, report
 from .model import SubnetParams
 from .scenarios import SCENARIOS
 
@@ -28,6 +28,11 @@ def main(argv=None) -> int:
     p_all.add_argument("--outdir", default="examples")
     p_all.add_argument("--snapshot", default=None)
 
+    p_final = sub.add_parser(
+        "final", help="mechanism search + detection pack + multi-tempo "
+                      "sleeper analysis (synthetic + real netuid 1/8/19)")
+    p_final.add_argument("--outdir", default="examples-mechanism")
+
     args = parser.parse_args(argv)
     params = SubnetParams()
     note = ""
@@ -38,6 +43,14 @@ def main(argv=None) -> int:
                 f"(netuid {snap['netuid']}, {len(snap['neurons'])} neurons"
                 + (", synthetic test snapshot" if snap.get("synthetic") else "")
                 + f"; stake lognormal sigma = {params.stake_sigma:.2f}).")
+
+    if args.cmd == "final":
+        out = final.run_final(outdir=args.outdir)
+        print(f"Report:  {out['report']}")
+        print(f"Mechanism metrics: {out['mechanism']['metrics']}")
+        print(f"Detection metrics: {out['detection']['metrics']}")
+        print(f"Tempo metrics:     {out['tempo']['metrics']}")
+        return 0
 
     if args.cmd == "run":
         res = engine.run_scenario(args.scenario, params,

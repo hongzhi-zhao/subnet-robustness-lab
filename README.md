@@ -68,10 +68,26 @@ for stake concentration when permit data is present. Status of the
 live fetch and the offline pipeline verification:
 `examples-live/FETCH_STATUS.md` and `examples-live-offline/`.
 
-Run the smoke tests:
+Run the final-submission suite (mechanism search + detection pack +
+multi-tempo sleeper analysis on the synthetic default and the real
+netuid 1/8/19 calibrations):
+
+```bash
+python -m lab.cli final --outdir examples-mechanism
+```
+
+Outputs land in `examples-mechanism/`: a combined `report.md`,
+`mechanism_metrics.json`, `detection_metrics.json`,
+`tempo_metrics.json`, and four charts (Pareto frontier, kappa x burn
+heatmap, detection rates, sleeper delay).
+
+Run the tests:
 
 ```bash
 PYTHONPATH=. python tests/test_lab.py
+PYTHONPATH=. python tests/test_mechanism.py
+PYTHONPATH=. python tests/test_detection.py
+PYTHONPATH=. python tests/test_tempo.py
 ```
 
 ## What it measures
@@ -143,19 +159,58 @@ observed scores).
   relative robustness measure: how much more expensive an attack must
   become before it stops paying.
 
+## Final-submission findings (mechanism search, detection, tempos)
+
+From `examples-mechanism/report.md` (synthetic default + real
+calibrated netuid 1/8/19; 40 seeds per subnet for mechanism and
+detection, 24 seeds x 30 tempos for the sleeper analysis):
+
+- **Kappa cannot stop Sybils; burn can, but only against
+  short-lived attackers.** Gross Sybil leakage at k=8 barely moves
+  across kappa (synthetic: 15.0% at kappa=0.5 to 16.3% unclipped;
+  netuid1: 6.2% to 6.2%) because split identities sit under the
+  per-miner clip. Single-tempo breakeven burns at kappa=1 are 0.95x
+  (synthetic) and 0.33–0.38x (real), but burn is one-time while
+  leakage recurs: deterring a 50-tempo attacker needs ~47x
+  (synthetic) or ~17–19x (real) unit cost. Recommended points from
+  each subnet's Pareto frontier (thresholds derived from the grid):
+  synthetic kappa=1, burn=2x; netuid1 kappa=1.5, burn=1x; netuid8
+  and netuid19 kappa=1.25, burn=1x.
+- **Weight copying is fingerprintable.** The detection pack
+  (`lab/detection.py`) uses normalized pairwise log-ratio distances
+  between validator weight vectors with per-subnet calibrated
+  thresholds. Honest false positives measure 0.23–1.17% per
+  validator; detection is 100% for exact copies and disguise noise
+  up to sigma 0.15, 98–100% at sigma 0.3, and at sigma 0.5 still
+  100% on the real subnets (241–245 miners) vs 51% on the synthetic
+  default (64 miners) — miner count sets fingerprint resolution.
+  This catches what split-half agreement cannot: copied weights
+  *raise* agreement while sharing idiosyncratic noise no honest
+  validator could produce independently.
+- **Sleeper validators gain nothing from patience.** In the
+  multi-tempo bond loop (`lab/tempo.py`), a validator that behaves
+  honestly for 10 tempos and then copies the leader is flagged in
+  the first tempo after the switch (mean delay 0.0 tempos at
+  disguise noise <= 0.3 on every subnet; within-horizon detection
+  100%). Its bond dividend is unchanged by the switch — copying
+  keeps consensus agreement high — so bonds alone do not deter
+  free-riding; detection has to do the work.
+
 ## Roadmap
 
 - Real metagraph calibration against live subnets (read-only RPC).
-  Fetch tooling implemented (`lab/fetch_metagraph.py`) and the
-  calibration pipeline verified offline on labeled synthetic
-  fixtures (`examples-live-offline/`); the live fetch runs with one
-  command wherever websocket egress is available
-  (`examples-live/FETCH_STATUS.md`). Until real snapshots land, all
-  calibrated numbers here come from synthetic snapshots.
+  **Done:** real snapshots for netuid 1/8/19 in `examples-live/`
+  with per-subnet reports (`examples-live/FETCH_STATUS.md`).
 - Bond-accumulation dynamics across tempos (multi-round attacks).
+  **Done:** minimal EMA-bond loop with sleeper detection-delay
+  measurements (`lab/tempo.py`, `examples-mechanism/`).
 - Mechanism search: sweep clip kappa and registration burn jointly and
   report the Pareto frontier of leakage vs honest-signal fidelity.
-- Web dashboard over the same engine.
+  **Done:** `lab/mechanism.py`, `examples-mechanism/`.
+- Detection pack: weight-copying fingerprinting as a monitoring
+  companion. **Done:** `lab/detection.py`, `examples-mechanism/`.
+- Web dashboard over the same engine. Not built; the CLI and
+  generated reports are the submission interface.
 
 ## Layout
 
@@ -167,10 +222,16 @@ lab/engine.py       multi-seed runs and the collusion sweep
 lab/calibration.py  metagraph snapshot loading and parameter calibration
 lab/fetch_metagraph.py  read-only live metagraph fetch (public RPC)
 lab/report.py       charts + markdown report
-lab/cli.py          command-line interface
+lab/mechanism.py    kappa x burn sweep, Pareto frontier, recommendations
+lab/detection.py    weight-copying fingerprinting + calibrated thresholds
+lab/tempo.py        multi-tempo EMA bonds + sleeper detection delay
+lab/final.py        final suite orchestration (examples-mechanism/)
+lab/cli.py          command-line interface (run / report / final)
 run_demo.py         one-command full run
-tests/test_lab.py   smoke tests
+tests/              smoke + mechanism/detection/tempo tests
 examples/           generated report, metrics, charts
+examples-live/      real netuid 1/8/19 snapshots + per-subnet reports
+examples-mechanism/ mechanism search, detection, tempo reports + charts
 docs/               design document, demo script, checkpoint field list
 ```
 

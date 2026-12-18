@@ -1,0 +1,4422 @@
+{
+  "description": "Mechanism search: clip kappa x registration burn sweep. Simulation outputs from the simplified consensus model; costs are normalized units.",
+  "kappas": [
+    "0.5",
+    "0.75",
+    "1",
+    "1.25",
+    "1.5",
+    "2",
+    "3",
+    "inf"
+  ],
+  "burns": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "sybil_ks": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "unit_cost": 0.02,
+  "seed_scheme": "honest: 20000+seed; sybil: 30000+100*seed+k; collusion: 40000+seed (common random numbers across kappa)",
+  "subnets": {
+    "synthetic default": {
+      "label": "synthetic default",
+      "params": {
+        "n_miners": 64,
+        "n_validators": 24,
+        "stake_sigma": 1.1,
+        "obs_noise": 0.35
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "evaluation": {
+        "fidelity": {
+          "0.5": {
+            "mean": 0.9578720238095236,
+            "std": 0.02935950918630715
+          },
+          "0.75": {
+            "mean": 0.9578720238095236,
+            "std": 0.02935950918630715
+          },
+          "1": {
+            "mean": 0.9638621794871793,
+            "std": 0.02397972229885792
+          },
+          "1.25": {
+            "mean": 0.975540293040293,
+            "std": 0.013584900169152184
+          },
+          "1.5": {
+            "mean": 0.9762339743589742,
+            "std": 0.011604148444045607
+          },
+          "2": {
+            "mean": 0.9762339743589742,
+            "std": 0.011604148444045607
+          },
+          "3": {
+            "mean": 0.9762339743589742,
+            "std": 0.011604148444045607
+          },
+          "inf": {
+            "mean": 0.9762339743589742,
+            "std": 0.011604148444045607
+          }
+        },
+        "sybil_leakage": {
+          "0.5": {
+            "2": {
+              "mean": 0.0181338071224101,
+              "std": 0.013592115483768413
+            },
+            "4": {
+              "mean": 0.0649265119242323,
+              "std": 0.016617345182649082
+            },
+            "8": {
+              "mean": 0.1502763851139359,
+              "std": 0.02829380217604758
+            },
+            "16": {
+              "mean": 0.289411111692668,
+              "std": 0.02965747805111422
+            },
+            "32": {
+              "mean": 0.46247422831105495,
+              "std": 0.0402072959072632
+            }
+          },
+          "0.75": {
+            "2": {
+              "mean": 0.0181338071224101,
+              "std": 0.013592115483768413
+            },
+            "4": {
+              "mean": 0.0649265119242323,
+              "std": 0.01661734518264908
+            },
+            "8": {
+              "mean": 0.1502763851139359,
+              "std": 0.02829380217604758
+            },
+            "16": {
+              "mean": 0.289411111692668,
+              "std": 0.029657478051114197
+            },
+            "32": {
+              "mean": 0.4624742283110549,
+              "std": 0.04020729590726319
+            }
+          },
+          "1": {
+            "2": {
+              "mean": 0.01796531160756687,
+              "std": 0.012736863910844533
+            },
+            "4": {
+              "mean": 0.06550028850969888,
+              "std": 0.015725361873205893
+            },
+            "8": {
+              "mean": 0.15170103649253658,
+              "std": 0.027077620981743773
+            },
+            "16": {
+              "mean": 0.2918514948813003,
+              "std": 0.028945851917491428
+            },
+            "32": {
+              "mean": 0.46545610776463475,
+              "std": 0.03777426151998152
+            }
+          },
+          "1.25": {
+            "2": {
+              "mean": 0.02147257275436244,
+              "std": 0.010057942560409032
+            },
+            "4": {
+              "mean": 0.07333873448820603,
+              "std": 0.013840771948795265
+            },
+            "8": {
+              "mean": 0.16121301294870846,
+              "std": 0.02352449457628498
+            },
+            "16": {
+              "mean": 0.3061869391690622,
+              "std": 0.02713441461939297
+            },
+            "32": {
+              "mean": 0.474951389979522,
+              "std": 0.033070037348840925
+            }
+          },
+          "1.5": {
+            "2": {
+              "mean": 0.022112803379816366,
+              "std": 0.00998301003867851
+            },
+            "4": {
+              "mean": 0.07503272828158715,
+              "std": 0.013531572413259146
+            },
+            "8": {
+              "mean": 0.16279005926321796,
+              "std": 0.023389443876757288
+            },
+            "16": {
+              "mean": 0.3080269835322599,
+              "std": 0.027391042930269227
+            },
+            "32": {
+              "mean": 0.47506236880920216,
+              "std": 0.032871978813437945
+            }
+          },
+          "2": {
+            "2": {
+              "mean": 0.0221124829238334,
+              "std": 0.009982712036086711
+            },
+            "4": {
+              "mean": 0.07536867334981243,
+              "std": 0.01402818368701738
+            },
+            "8": {
+              "mean": 0.1628900535758454,
+              "std": 0.023394899563285828
+            },
+            "16": {
+              "mean": 0.3080575680894003,
+              "std": 0.02737911020063078
+            },
+            "32": {
+              "mean": 0.47503044363510394,
+              "std": 0.032838857156470336
+            }
+          },
+          "3": {
+            "2": {
+              "mean": 0.0221124829238334,
+              "std": 0.009982712036086711
+            },
+            "4": {
+              "mean": 0.07536867334981243,
+              "std": 0.01402818368701738
+            },
+            "8": {
+              "mean": 0.1628900535758454,
+              "std": 0.023394899563285828
+            },
+            "16": {
+              "mean": 0.3080575680894003,
+              "std": 0.02737911020063078
+            },
+            "32": {
+              "mean": 0.47503044363510394,
+              "std": 0.032838857156470336
+            }
+          },
+          "inf": {
+            "2": {
+              "mean": 0.0221124829238334,
+              "std": 0.009982712036086711
+            },
+            "4": {
+              "mean": 0.07536867334981243,
+              "std": 0.01402818368701738
+            },
+            "8": {
+              "mean": 0.1628900535758454,
+              "std": 0.023394899563285828
+            },
+            "16": {
+              "mean": 0.3080575680894003,
+              "std": 0.02737911020063078
+            },
+            "32": {
+              "mean": 0.47503044363510394,
+              "std": 0.032838857156470336
+            }
+          }
+        },
+        "collusion_leakage": {
+          "0.5": {
+            "mean": 0.012716967803519002,
+            "std": 0.031371377211975686
+          },
+          "0.75": {
+            "mean": 0.011639251789320761,
+            "std": 0.024690394212412266
+          },
+          "1": {
+            "mean": 0.01112133874036019,
+            "std": 0.01910187765488516
+          },
+          "1.25": {
+            "mean": 0.015108616121786564,
+            "std": 0.016516509856848462
+          },
+          "1.5": {
+            "mean": 0.02097338966661057,
+            "std": 0.015544650132482638
+          },
+          "2": {
+            "mean": 0.03267520565000093,
+            "std": 0.014882344440790068
+          },
+          "3": {
+            "mean": 0.05195363076886901,
+            "std": 0.015211225434962918
+          },
+          "inf": {
+            "mean": 0.06273739098630304,
+            "std": 0.015890050313569458
+          }
+        }
+      },
+      "grid": [
+        {
+          "kappa": "0.5",
+          "burn": 0.25,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.46247422831105495,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.30247422831105497,
+          "tempos_to_recoup": 0.34596522401759827,
+          "collusion_leakage": 0.012716967803519002,
+          "worst_case_leakage": 0.46247422831105495
+        },
+        {
+          "kappa": "0.5",
+          "burn": 0.5,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.46247422831105495,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.14247422831105494,
+          "tempos_to_recoup": 0.6919304480351965,
+          "collusion_leakage": 0.012716967803519002,
+          "worst_case_leakage": 0.46247422831105495
+        },
+        {
+          "kappa": "0.5",
+          "burn": 1.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.012716967803519002,
+          "worst_case_leakage": 0.012716967803519002
+        },
+        {
+          "kappa": "0.5",
+          "burn": 2.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.012716967803519002,
+          "worst_case_leakage": 0.012716967803519002
+        },
+        {
+          "kappa": "0.5",
+          "burn": 4.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.012716967803519002,
+          "worst_case_leakage": 0.012716967803519002
+        },
+        {
+          "kappa": "0.5",
+          "burn": 8.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.012716967803519002,
+          "worst_case_leakage": 0.012716967803519002
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.25,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.4624742283110549,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.30247422831105486,
+          "tempos_to_recoup": 0.34596522401759827,
+          "collusion_leakage": 0.011639251789320761,
+          "worst_case_leakage": 0.4624742283110549
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.5,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.4624742283110549,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.14247422831105488,
+          "tempos_to_recoup": 0.6919304480351965,
+          "collusion_leakage": 0.011639251789320761,
+          "worst_case_leakage": 0.4624742283110549
+        },
+        {
+          "kappa": "0.75",
+          "burn": 1.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.011639251789320761,
+          "worst_case_leakage": 0.011639251789320761
+        },
+        {
+          "kappa": "0.75",
+          "burn": 2.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.011639251789320761,
+          "worst_case_leakage": 0.011639251789320761
+        },
+        {
+          "kappa": "0.75",
+          "burn": 4.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.011639251789320761,
+          "worst_case_leakage": 0.011639251789320761
+        },
+        {
+          "kappa": "0.75",
+          "burn": 8.0,
+          "fidelity": 0.9578720238095236,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.011639251789320761,
+          "worst_case_leakage": 0.011639251789320761
+        },
+        {
+          "kappa": "1",
+          "burn": 0.25,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.46545610776463475,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.3054561077646347,
+          "tempos_to_recoup": 0.3437488461982038,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.46545610776463475
+        },
+        {
+          "kappa": "1",
+          "burn": 0.5,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.46545610776463475,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.14545610776463475,
+          "tempos_to_recoup": 0.6874976923964076,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.46545610776463475
+        },
+        {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        {
+          "kappa": "1",
+          "burn": 2.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        {
+          "kappa": "1",
+          "burn": 4.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        {
+          "kappa": "1",
+          "burn": 8.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.25,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.474951389979522,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.314951389979522,
+          "tempos_to_recoup": 0.33687658016307426,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.474951389979522
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.5,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.474951389979522,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.15495138997952201,
+          "tempos_to_recoup": 0.6737531603261485,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.474951389979522
+        },
+        {
+          "kappa": "1.25",
+          "burn": 1.0,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.16121301294870846,
+          "sybil_k_star": 8,
+          "sybil_net_benefit": 0.0012130129487084584,
+          "tempos_to_recoup": 0.9924757131789703,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.16121301294870846
+        },
+        {
+          "kappa": "1.25",
+          "burn": 2.0,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.015108616121786564
+        },
+        {
+          "kappa": "1.25",
+          "burn": 4.0,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.015108616121786564
+        },
+        {
+          "kappa": "1.25",
+          "burn": 8.0,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.015108616121786564
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.25,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47506236880920216,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.31506236880920213,
+          "tempos_to_recoup": 0.33679788277286243,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.47506236880920216
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47506236880920216,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.15506236880920216,
+          "tempos_to_recoup": 0.6735957655457249,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.47506236880920216
+        },
+        {
+          "kappa": "1.5",
+          "burn": 1.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.16279005926321796,
+          "sybil_k_star": 8,
+          "sybil_net_benefit": 0.002790059263217959,
+          "tempos_to_recoup": 0.9828609973124547,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.16279005926321796
+        },
+        {
+          "kappa": "1.5",
+          "burn": 2.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.02097338966661057
+        },
+        {
+          "kappa": "1.5",
+          "burn": 4.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.02097338966661057
+        },
+        {
+          "kappa": "1.5",
+          "burn": 8.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.02097338966661057
+        },
+        {
+          "kappa": "2",
+          "burn": 0.25,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47503044363510394,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.3150304436351039,
+          "tempos_to_recoup": 0.33682051780854805,
+          "collusion_leakage": 0.03267520565000093,
+          "worst_case_leakage": 0.47503044363510394
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47503044363510394,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.15503044363510393,
+          "tempos_to_recoup": 0.6736410356170961,
+          "collusion_leakage": 0.03267520565000093,
+          "worst_case_leakage": 0.47503044363510394
+        },
+        {
+          "kappa": "2",
+          "burn": 1.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.1628900535758454,
+          "sybil_k_star": 8,
+          "sybil_net_benefit": 0.0028900535758454027,
+          "tempos_to_recoup": 0.9822576424256639,
+          "collusion_leakage": 0.03267520565000093,
+          "worst_case_leakage": 0.1628900535758454
+        },
+        {
+          "kappa": "2",
+          "burn": 2.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.03267520565000093,
+          "worst_case_leakage": 0.03267520565000093
+        },
+        {
+          "kappa": "2",
+          "burn": 4.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.03267520565000093,
+          "worst_case_leakage": 0.03267520565000093
+        },
+        {
+          "kappa": "2",
+          "burn": 8.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.03267520565000093,
+          "worst_case_leakage": 0.03267520565000093
+        },
+        {
+          "kappa": "3",
+          "burn": 0.25,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47503044363510394,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.3150304436351039,
+          "tempos_to_recoup": 0.33682051780854805,
+          "collusion_leakage": 0.05195363076886901,
+          "worst_case_leakage": 0.47503044363510394
+        },
+        {
+          "kappa": "3",
+          "burn": 0.5,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47503044363510394,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.15503044363510393,
+          "tempos_to_recoup": 0.6736410356170961,
+          "collusion_leakage": 0.05195363076886901,
+          "worst_case_leakage": 0.47503044363510394
+        },
+        {
+          "kappa": "3",
+          "burn": 1.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.1628900535758454,
+          "sybil_k_star": 8,
+          "sybil_net_benefit": 0.0028900535758454027,
+          "tempos_to_recoup": 0.9822576424256639,
+          "collusion_leakage": 0.05195363076886901,
+          "worst_case_leakage": 0.1628900535758454
+        },
+        {
+          "kappa": "3",
+          "burn": 2.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.05195363076886901,
+          "worst_case_leakage": 0.05195363076886901
+        },
+        {
+          "kappa": "3",
+          "burn": 4.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.05195363076886901,
+          "worst_case_leakage": 0.05195363076886901
+        },
+        {
+          "kappa": "3",
+          "burn": 8.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.05195363076886901,
+          "worst_case_leakage": 0.05195363076886901
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.25,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47503044363510394,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.3150304436351039,
+          "tempos_to_recoup": 0.33682051780854805,
+          "collusion_leakage": 0.06273739098630304,
+          "worst_case_leakage": 0.47503044363510394
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.5,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.47503044363510394,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.15503044363510393,
+          "tempos_to_recoup": 0.6736410356170961,
+          "collusion_leakage": 0.06273739098630304,
+          "worst_case_leakage": 0.47503044363510394
+        },
+        {
+          "kappa": "inf",
+          "burn": 1.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.1628900535758454,
+          "sybil_k_star": 8,
+          "sybil_net_benefit": 0.0028900535758454027,
+          "tempos_to_recoup": 0.9822576424256639,
+          "collusion_leakage": 0.06273739098630304,
+          "worst_case_leakage": 0.1628900535758454
+        },
+        {
+          "kappa": "inf",
+          "burn": 2.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.06273739098630304,
+          "worst_case_leakage": 0.06273739098630304
+        },
+        {
+          "kappa": "inf",
+          "burn": 4.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.06273739098630304,
+          "worst_case_leakage": 0.06273739098630304
+        },
+        {
+          "kappa": "inf",
+          "burn": 8.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.06273739098630304,
+          "worst_case_leakage": 0.06273739098630304
+        }
+      ],
+      "pareto_frontier": [
+        {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        {
+          "kappa": "1.25",
+          "burn": 2.0,
+          "fidelity": 0.975540293040293,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.015108616121786564,
+          "worst_case_leakage": 0.015108616121786564
+        },
+        {
+          "kappa": "1.5",
+          "burn": 2.0,
+          "fidelity": 0.9762339743589742,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02097338966661057,
+          "worst_case_leakage": 0.02097338966661057
+        }
+      ],
+      "recommendation": {
+        "fidelity_floor": 0.9638621794871793,
+        "leakage_ceiling": 0.01112133874036019,
+        "default_point": {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        "min_worst_case_leakage": 0.01112133874036019,
+        "qualifying_points": [
+          {
+            "kappa": "1",
+            "burn": 1.0,
+            "fidelity": 0.9638621794871793,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01112133874036019,
+            "worst_case_leakage": 0.01112133874036019
+          },
+          {
+            "kappa": "1",
+            "burn": 2.0,
+            "fidelity": 0.9638621794871793,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01112133874036019,
+            "worst_case_leakage": 0.01112133874036019
+          },
+          {
+            "kappa": "1",
+            "burn": 4.0,
+            "fidelity": 0.9638621794871793,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01112133874036019,
+            "worst_case_leakage": 0.01112133874036019
+          },
+          {
+            "kappa": "1",
+            "burn": 8.0,
+            "fidelity": 0.9638621794871793,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01112133874036019,
+            "worst_case_leakage": 0.01112133874036019
+          }
+        ],
+        "chosen": {
+          "kappa": "1",
+          "burn": 2.0,
+          "fidelity": 0.9638621794871793,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01112133874036019,
+          "worst_case_leakage": 0.01112133874036019
+        },
+        "chosen_kappa_breakeven_burn": 0.9481314780783536,
+        "burn_safety_factor": 2.0
+      },
+      "sybil_breakeven_burn_by_kappa": {
+        "0.5": 0.9392274069620994,
+        "0.75": 0.9392274069620994,
+        "1": 0.9481314780783536,
+        "1.25": 1.007581330929428,
+        "1.5": 1.0174378703951121,
+        "2": 1.0180628348490337,
+        "3": 1.0180628348490337,
+        "inf": 1.0180628348490337
+      }
+    },
+    "netuid1 (real)": {
+      "label": "netuid1 (real)",
+      "params": {
+        "n_miners": 245,
+        "n_validators": 11,
+        "stake_sigma": 4.196444046791963,
+        "obs_noise": 0.35
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "evaluation": {
+        "fidelity": {
+          "0.5": {
+            "mean": 0.8829122784292422,
+            "std": 0.03710828607447354
+          },
+          "0.75": {
+            "mean": 0.8832863532890943,
+            "std": 0.03683886463985627
+          },
+          "1": {
+            "mean": 0.8970547644105291,
+            "std": 0.034013802006870715
+          },
+          "1.25": {
+            "mean": 0.911262224373884,
+            "std": 0.03279307762037396
+          },
+          "1.5": {
+            "mean": 0.9134783379396026,
+            "std": 0.03302104577061541
+          },
+          "2": {
+            "mean": 0.9138605728048386,
+            "std": 0.033013612079630404
+          },
+          "3": {
+            "mean": 0.9139534132195848,
+            "std": 0.03301218775526932
+          },
+          "inf": {
+            "mean": 0.9139580644203292,
+            "std": 0.03301253718828957
+          }
+        },
+        "sybil_leakage": {
+          "0.5": {
+            "2": {
+              "mean": 0.006823989736460645,
+              "std": 0.008149403062463857
+            },
+            "4": {
+              "mean": 0.022149981010893775,
+              "std": 0.012046741524030694
+            },
+            "8": {
+              "mean": 0.06154176879868247,
+              "std": 0.02276806947800214
+            },
+            "16": {
+              "mean": 0.1050863772084237,
+              "std": 0.035482338724087126
+            },
+            "32": {
+              "mean": 0.2053495597074301,
+              "std": 0.059221252575035445
+            }
+          },
+          "0.75": {
+            "2": {
+              "mean": 0.00682180462482077,
+              "std": 0.008145782944349988
+            },
+            "4": {
+              "mean": 0.02211691164978009,
+              "std": 0.011979716424545974
+            },
+            "8": {
+              "mean": 0.06153569343718538,
+              "std": 0.022746928677273636
+            },
+            "16": {
+              "mean": 0.10509240403861375,
+              "std": 0.03546104801796799
+            },
+            "32": {
+              "mean": 0.2052687536822782,
+              "std": 0.059108429565661445
+            }
+          },
+          "1": {
+            "2": {
+              "mean": 0.006610071696280001,
+              "std": 0.007449816932514783
+            },
+            "4": {
+              "mean": 0.022061742264344132,
+              "std": 0.011122601435342081
+            },
+            "8": {
+              "mean": 0.0612891967370538,
+              "std": 0.02125053629476208
+            },
+            "16": {
+              "mean": 0.10520002583945245,
+              "std": 0.03182136115357969
+            },
+            "32": {
+              "mean": 0.20481378245530735,
+              "std": 0.05409786108678779
+            }
+          },
+          "1.25": {
+            "2": {
+              "mean": 0.006794124745785957,
+              "std": 0.006890276221149939
+            },
+            "4": {
+              "mean": 0.02218455595886503,
+              "std": 0.010775443869125155
+            },
+            "8": {
+              "mean": 0.061879133071586434,
+              "std": 0.019689875055703958
+            },
+            "16": {
+              "mean": 0.10651834141328878,
+              "std": 0.028815248969568504
+            },
+            "32": {
+              "mean": 0.20441866557425287,
+              "std": 0.05190582881476372
+            }
+          },
+          "1.5": {
+            "2": {
+              "mean": 0.006871050059354421,
+              "std": 0.006814595090316155
+            },
+            "4": {
+              "mean": 0.022434328389586436,
+              "std": 0.010871543928672045
+            },
+            "8": {
+              "mean": 0.06225500876090996,
+              "std": 0.01930881362439959
+            },
+            "16": {
+              "mean": 0.10764749604228145,
+              "std": 0.028255340636036866
+            },
+            "32": {
+              "mean": 0.20402019561267376,
+              "std": 0.05174329300904513
+            }
+          },
+          "2": {
+            "2": {
+              "mean": 0.006926850521947724,
+              "std": 0.006793504793491762
+            },
+            "4": {
+              "mean": 0.0225481499985414,
+              "std": 0.01099153819387724
+            },
+            "8": {
+              "mean": 0.062463137539775906,
+              "std": 0.01923303707659889
+            },
+            "16": {
+              "mean": 0.10789019173252241,
+              "std": 0.028084467518710538
+            },
+            "32": {
+              "mean": 0.20379433560249174,
+              "std": 0.05171306316964622
+            }
+          },
+          "3": {
+            "2": {
+              "mean": 0.006939056471262592,
+              "std": 0.006793382897397093
+            },
+            "4": {
+              "mean": 0.02254784713730872,
+              "std": 0.01099184999860901
+            },
+            "8": {
+              "mean": 0.0624604398029587,
+              "std": 0.019232211825842088
+            },
+            "16": {
+              "mean": 0.10794356193762836,
+              "std": 0.028063080393100327
+            },
+            "32": {
+              "mean": 0.2037763409245188,
+              "std": 0.05173126224190167
+            }
+          },
+          "inf": {
+            "2": {
+              "mean": 0.006939056471262592,
+              "std": 0.006793382897397093
+            },
+            "4": {
+              "mean": 0.02254784713730872,
+              "std": 0.01099184999860901
+            },
+            "8": {
+              "mean": 0.0624604398029587,
+              "std": 0.019232211825842088
+            },
+            "16": {
+              "mean": 0.10794353109315842,
+              "std": 0.02806309062178295
+            },
+            "32": {
+              "mean": 0.2037763409245188,
+              "std": 0.05173126224190167
+            }
+          }
+        },
+        "collusion_leakage": {
+          "0.5": {
+            "mean": 0.025660635147610612,
+            "std": 0.009916125204779773
+          },
+          "0.75": {
+            "mean": 0.024332670982826324,
+            "std": 0.01002231263631527
+          },
+          "1": {
+            "mean": 0.021578928534232527,
+            "std": 0.009296534558074377
+          },
+          "1.25": {
+            "mean": 0.021010767961575937,
+            "std": 0.009132036868958597
+          },
+          "1.5": {
+            "mean": 0.02099433135664226,
+            "std": 0.009036126117072519
+          },
+          "2": {
+            "mean": 0.021105854048384207,
+            "std": 0.008791617703284618
+          },
+          "3": {
+            "mean": 0.021343601917003685,
+            "std": 0.008365398165906047
+          },
+          "inf": {
+            "mean": 0.02170953262748377,
+            "std": 0.007854176506353762
+          }
+        }
+      },
+      "grid": [
+        {
+          "kappa": "0.5",
+          "burn": 0.25,
+          "fidelity": 0.8829122784292422,
+          "sybil_effective_leakage": 0.2053495597074301,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.0453495597074301,
+          "tempos_to_recoup": 0.7791592065157507,
+          "collusion_leakage": 0.025660635147610612,
+          "worst_case_leakage": 0.2053495597074301
+        },
+        {
+          "kappa": "0.5",
+          "burn": 0.5,
+          "fidelity": 0.8829122784292422,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.025660635147610612,
+          "worst_case_leakage": 0.025660635147610612
+        },
+        {
+          "kappa": "0.5",
+          "burn": 1.0,
+          "fidelity": 0.8829122784292422,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.025660635147610612,
+          "worst_case_leakage": 0.025660635147610612
+        },
+        {
+          "kappa": "0.5",
+          "burn": 2.0,
+          "fidelity": 0.8829122784292422,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.025660635147610612,
+          "worst_case_leakage": 0.025660635147610612
+        },
+        {
+          "kappa": "0.5",
+          "burn": 4.0,
+          "fidelity": 0.8829122784292422,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.025660635147610612,
+          "worst_case_leakage": 0.025660635147610612
+        },
+        {
+          "kappa": "0.5",
+          "burn": 8.0,
+          "fidelity": 0.8829122784292422,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.025660635147610612,
+          "worst_case_leakage": 0.025660635147610612
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.25,
+          "fidelity": 0.8832863532890943,
+          "sybil_effective_leakage": 0.2052687536822782,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.0452687536822782,
+          "tempos_to_recoup": 0.7794659300540857,
+          "collusion_leakage": 0.024332670982826324,
+          "worst_case_leakage": 0.2052687536822782
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.5,
+          "fidelity": 0.8832863532890943,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.024332670982826324,
+          "worst_case_leakage": 0.024332670982826324
+        },
+        {
+          "kappa": "0.75",
+          "burn": 1.0,
+          "fidelity": 0.8832863532890943,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.024332670982826324,
+          "worst_case_leakage": 0.024332670982826324
+        },
+        {
+          "kappa": "0.75",
+          "burn": 2.0,
+          "fidelity": 0.8832863532890943,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.024332670982826324,
+          "worst_case_leakage": 0.024332670982826324
+        },
+        {
+          "kappa": "0.75",
+          "burn": 4.0,
+          "fidelity": 0.8832863532890943,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.024332670982826324,
+          "worst_case_leakage": 0.024332670982826324
+        },
+        {
+          "kappa": "0.75",
+          "burn": 8.0,
+          "fidelity": 0.8832863532890943,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.024332670982826324,
+          "worst_case_leakage": 0.024332670982826324
+        },
+        {
+          "kappa": "1",
+          "burn": 0.25,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.20481378245530735,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.044813782455307344,
+          "tempos_to_recoup": 0.781197427643395,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.20481378245530735
+        },
+        {
+          "kappa": "1",
+          "burn": 0.5,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.021578928534232527
+        },
+        {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.021578928534232527
+        },
+        {
+          "kappa": "1",
+          "burn": 2.0,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.021578928534232527
+        },
+        {
+          "kappa": "1",
+          "burn": 4.0,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.021578928534232527
+        },
+        {
+          "kappa": "1",
+          "burn": 8.0,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.021578928534232527
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.25,
+          "fidelity": 0.911262224373884,
+          "sybil_effective_leakage": 0.20441866557425287,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.044418665574252864,
+          "tempos_to_recoup": 0.782707389026966,
+          "collusion_leakage": 0.021010767961575937,
+          "worst_case_leakage": 0.20441866557425287
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.5,
+          "fidelity": 0.911262224373884,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021010767961575937,
+          "worst_case_leakage": 0.021010767961575937
+        },
+        {
+          "kappa": "1.25",
+          "burn": 1.0,
+          "fidelity": 0.911262224373884,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021010767961575937,
+          "worst_case_leakage": 0.021010767961575937
+        },
+        {
+          "kappa": "1.25",
+          "burn": 2.0,
+          "fidelity": 0.911262224373884,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021010767961575937,
+          "worst_case_leakage": 0.021010767961575937
+        },
+        {
+          "kappa": "1.25",
+          "burn": 4.0,
+          "fidelity": 0.911262224373884,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021010767961575937,
+          "worst_case_leakage": 0.021010767961575937
+        },
+        {
+          "kappa": "1.25",
+          "burn": 8.0,
+          "fidelity": 0.911262224373884,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021010767961575937,
+          "worst_case_leakage": 0.021010767961575937
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.25,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.20402019561267376,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04402019561267376,
+          "tempos_to_recoup": 0.7842360876065192,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.20402019561267376
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        {
+          "kappa": "1.5",
+          "burn": 1.0,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        {
+          "kappa": "1.5",
+          "burn": 2.0,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        {
+          "kappa": "1.5",
+          "burn": 4.0,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        {
+          "kappa": "1.5",
+          "burn": 8.0,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        {
+          "kappa": "2",
+          "burn": 0.25,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.20379433560249174,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04379433560249174,
+          "tempos_to_recoup": 0.785105236251933,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.20379433560249174
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.021105854048384207
+        },
+        {
+          "kappa": "2",
+          "burn": 1.0,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.021105854048384207
+        },
+        {
+          "kappa": "2",
+          "burn": 2.0,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.021105854048384207
+        },
+        {
+          "kappa": "2",
+          "burn": 4.0,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.021105854048384207
+        },
+        {
+          "kappa": "2",
+          "burn": 8.0,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.021105854048384207
+        },
+        {
+          "kappa": "3",
+          "burn": 0.25,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.2037763409245188,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04377634092451879,
+          "tempos_to_recoup": 0.7851745657719211,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.2037763409245188
+        },
+        {
+          "kappa": "3",
+          "burn": 0.5,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.021343601917003685
+        },
+        {
+          "kappa": "3",
+          "burn": 1.0,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.021343601917003685
+        },
+        {
+          "kappa": "3",
+          "burn": 2.0,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.021343601917003685
+        },
+        {
+          "kappa": "3",
+          "burn": 4.0,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.021343601917003685
+        },
+        {
+          "kappa": "3",
+          "burn": 8.0,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.021343601917003685
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.25,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.2037763409245188,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04377634092451879,
+          "tempos_to_recoup": 0.7851745657719211,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.2037763409245188
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.5,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.02170953262748377
+        },
+        {
+          "kappa": "inf",
+          "burn": 1.0,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.02170953262748377
+        },
+        {
+          "kappa": "inf",
+          "burn": 2.0,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.02170953262748377
+        },
+        {
+          "kappa": "inf",
+          "burn": 4.0,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.02170953262748377
+        },
+        {
+          "kappa": "inf",
+          "burn": 8.0,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.02170953262748377
+        }
+      ],
+      "pareto_frontier": [
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.9138605728048386,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021105854048384207,
+          "worst_case_leakage": 0.021105854048384207
+        },
+        {
+          "kappa": "3",
+          "burn": 0.5,
+          "fidelity": 0.9139534132195848,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021343601917003685,
+          "worst_case_leakage": 0.021343601917003685
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.5,
+          "fidelity": 0.9139580644203292,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02170953262748377,
+          "worst_case_leakage": 0.02170953262748377
+        }
+      ],
+      "recommendation": {
+        "fidelity_floor": 0.8970547644105291,
+        "leakage_ceiling": 0.021578928534232527,
+        "default_point": {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.8970547644105291,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021578928534232527,
+          "worst_case_leakage": 0.021578928534232527
+        },
+        "min_worst_case_leakage": 0.02099433135664226,
+        "qualifying_points": [
+          {
+            "kappa": "1",
+            "burn": 0.5,
+            "fidelity": 0.8970547644105291,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021578928534232527,
+            "worst_case_leakage": 0.021578928534232527
+          },
+          {
+            "kappa": "1",
+            "burn": 1.0,
+            "fidelity": 0.8970547644105291,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021578928534232527,
+            "worst_case_leakage": 0.021578928534232527
+          },
+          {
+            "kappa": "1",
+            "burn": 2.0,
+            "fidelity": 0.8970547644105291,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021578928534232527,
+            "worst_case_leakage": 0.021578928534232527
+          },
+          {
+            "kappa": "1",
+            "burn": 4.0,
+            "fidelity": 0.8970547644105291,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021578928534232527,
+            "worst_case_leakage": 0.021578928534232527
+          },
+          {
+            "kappa": "1",
+            "burn": 8.0,
+            "fidelity": 0.8970547644105291,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021578928534232527,
+            "worst_case_leakage": 0.021578928534232527
+          },
+          {
+            "kappa": "1.25",
+            "burn": 0.5,
+            "fidelity": 0.911262224373884,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021010767961575937,
+            "worst_case_leakage": 0.021010767961575937
+          },
+          {
+            "kappa": "1.25",
+            "burn": 1.0,
+            "fidelity": 0.911262224373884,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021010767961575937,
+            "worst_case_leakage": 0.021010767961575937
+          },
+          {
+            "kappa": "1.25",
+            "burn": 2.0,
+            "fidelity": 0.911262224373884,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021010767961575937,
+            "worst_case_leakage": 0.021010767961575937
+          },
+          {
+            "kappa": "1.25",
+            "burn": 4.0,
+            "fidelity": 0.911262224373884,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021010767961575937,
+            "worst_case_leakage": 0.021010767961575937
+          },
+          {
+            "kappa": "1.25",
+            "burn": 8.0,
+            "fidelity": 0.911262224373884,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021010767961575937,
+            "worst_case_leakage": 0.021010767961575937
+          },
+          {
+            "kappa": "1.5",
+            "burn": 0.5,
+            "fidelity": 0.9134783379396026,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.02099433135664226,
+            "worst_case_leakage": 0.02099433135664226
+          },
+          {
+            "kappa": "1.5",
+            "burn": 1.0,
+            "fidelity": 0.9134783379396026,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.02099433135664226,
+            "worst_case_leakage": 0.02099433135664226
+          },
+          {
+            "kappa": "1.5",
+            "burn": 2.0,
+            "fidelity": 0.9134783379396026,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.02099433135664226,
+            "worst_case_leakage": 0.02099433135664226
+          },
+          {
+            "kappa": "1.5",
+            "burn": 4.0,
+            "fidelity": 0.9134783379396026,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.02099433135664226,
+            "worst_case_leakage": 0.02099433135664226
+          },
+          {
+            "kappa": "1.5",
+            "burn": 8.0,
+            "fidelity": 0.9134783379396026,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.02099433135664226,
+            "worst_case_leakage": 0.02099433135664226
+          },
+          {
+            "kappa": "2",
+            "burn": 0.5,
+            "fidelity": 0.9138605728048386,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021105854048384207,
+            "worst_case_leakage": 0.021105854048384207
+          },
+          {
+            "kappa": "2",
+            "burn": 1.0,
+            "fidelity": 0.9138605728048386,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021105854048384207,
+            "worst_case_leakage": 0.021105854048384207
+          },
+          {
+            "kappa": "2",
+            "burn": 2.0,
+            "fidelity": 0.9138605728048386,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021105854048384207,
+            "worst_case_leakage": 0.021105854048384207
+          },
+          {
+            "kappa": "2",
+            "burn": 4.0,
+            "fidelity": 0.9138605728048386,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021105854048384207,
+            "worst_case_leakage": 0.021105854048384207
+          },
+          {
+            "kappa": "2",
+            "burn": 8.0,
+            "fidelity": 0.9138605728048386,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021105854048384207,
+            "worst_case_leakage": 0.021105854048384207
+          },
+          {
+            "kappa": "3",
+            "burn": 0.5,
+            "fidelity": 0.9139534132195848,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021343601917003685,
+            "worst_case_leakage": 0.021343601917003685
+          },
+          {
+            "kappa": "3",
+            "burn": 1.0,
+            "fidelity": 0.9139534132195848,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021343601917003685,
+            "worst_case_leakage": 0.021343601917003685
+          },
+          {
+            "kappa": "3",
+            "burn": 2.0,
+            "fidelity": 0.9139534132195848,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021343601917003685,
+            "worst_case_leakage": 0.021343601917003685
+          },
+          {
+            "kappa": "3",
+            "burn": 4.0,
+            "fidelity": 0.9139534132195848,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021343601917003685,
+            "worst_case_leakage": 0.021343601917003685
+          },
+          {
+            "kappa": "3",
+            "burn": 8.0,
+            "fidelity": 0.9139534132195848,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.021343601917003685,
+            "worst_case_leakage": 0.021343601917003685
+          }
+        ],
+        "chosen": {
+          "kappa": "1.5",
+          "burn": 1.0,
+          "fidelity": 0.9134783379396026,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02099433135664226,
+          "worst_case_leakage": 0.02099433135664226
+        },
+        "chosen_kappa_breakeven_burn": 0.3890938047556872,
+        "burn_safety_factor": 2.0
+      },
+      "sybil_breakeven_burn_by_kappa": {
+        "0.5": 0.38463605499176545,
+        "0.75": 0.38459808398240863,
+        "1": 0.3830574796065862,
+        "1.25": 0.3867445816974152,
+        "1.5": 0.3890938047556872,
+        "2": 0.3903946096235994,
+        "3": 0.39037774876849185,
+        "inf": 0.39037774876849185
+      }
+    },
+    "netuid8 (real)": {
+      "label": "netuid8 (real)",
+      "params": {
+        "n_miners": 241,
+        "n_validators": 15,
+        "stake_sigma": 4.68891839191108,
+        "obs_noise": 0.35
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "evaluation": {
+        "fidelity": {
+          "0.5": {
+            "mean": 0.8730062779523902,
+            "std": 0.03275631447243311
+          },
+          "0.75": {
+            "mean": 0.8730820855378638,
+            "std": 0.032743554666628025
+          },
+          "1": {
+            "mean": 0.8840865950515665,
+            "std": 0.03425896902941161
+          },
+          "1.25": {
+            "mean": 0.8967458404000546,
+            "std": 0.03763682723243711
+          },
+          "1.5": {
+            "mean": 0.8984296604130624,
+            "std": 0.03875670970070236
+          },
+          "2": {
+            "mean": 0.8986875605193825,
+            "std": 0.038936485711110004
+          },
+          "3": {
+            "mean": 0.8986402156066567,
+            "std": 0.03890346979788853
+          },
+          "inf": {
+            "mean": 0.8986402156066567,
+            "std": 0.03890346979788853
+          }
+        },
+        "sybil_leakage": {
+          "0.5": {
+            "2": {
+              "mean": 0.009144014899878383,
+              "std": 0.007941176880175468
+            },
+            "4": {
+              "mean": 0.023856637965409943,
+              "std": 0.012418468592486711
+            },
+            "8": {
+              "mean": 0.053946154543232705,
+              "std": 0.02191204932794808
+            },
+            "16": {
+              "mean": 0.11712105491608597,
+              "std": 0.04109020255586049
+            },
+            "32": {
+              "mean": 0.20211451200297295,
+              "std": 0.05462699054213611
+            }
+          },
+          "0.75": {
+            "2": {
+              "mean": 0.009129623617804297,
+              "std": 0.007953303681709298
+            },
+            "4": {
+              "mean": 0.023817405534557596,
+              "std": 0.012373326752809133
+            },
+            "8": {
+              "mean": 0.05396800433339242,
+              "std": 0.021915196250828845
+            },
+            "16": {
+              "mean": 0.1169164501646613,
+              "std": 0.040814388994085224
+            },
+            "32": {
+              "mean": 0.20215473175285686,
+              "std": 0.05456085722933574
+            }
+          },
+          "1": {
+            "2": {
+              "mean": 0.00874665042770506,
+              "std": 0.007456513227196211
+            },
+            "4": {
+              "mean": 0.022988685771810968,
+              "std": 0.011346278961410935
+            },
+            "8": {
+              "mean": 0.05330087456389425,
+              "std": 0.019479356639658902
+            },
+            "16": {
+              "mean": 0.11543454423498592,
+              "std": 0.03704484162464833
+            },
+            "32": {
+              "mean": 0.20151082305057982,
+              "std": 0.049536908647105395
+            }
+          },
+          "1.25": {
+            "2": {
+              "mean": 0.008683107577665586,
+              "std": 0.006867250688396529
+            },
+            "4": {
+              "mean": 0.022765069420328476,
+              "std": 0.011000446124440679
+            },
+            "8": {
+              "mean": 0.053967658632728996,
+              "std": 0.017836119655456815
+            },
+            "16": {
+              "mean": 0.11683929682533108,
+              "std": 0.03364991347159077
+            },
+            "32": {
+              "mean": 0.20154125692734395,
+              "std": 0.047130748188627405
+            }
+          },
+          "1.5": {
+            "2": {
+              "mean": 0.008749662334990074,
+              "std": 0.006766922956861498
+            },
+            "4": {
+              "mean": 0.022696688858268164,
+              "std": 0.010896999912887248
+            },
+            "8": {
+              "mean": 0.05443486737813317,
+              "std": 0.017662619271942893
+            },
+            "16": {
+              "mean": 0.11752414153818017,
+              "std": 0.032926845321288326
+            },
+            "32": {
+              "mean": 0.20157048639970107,
+              "std": 0.046851593233612016
+            }
+          },
+          "2": {
+            "2": {
+              "mean": 0.008774214876302405,
+              "std": 0.006730410744585863
+            },
+            "4": {
+              "mean": 0.022676271059170427,
+              "std": 0.010889211469130118
+            },
+            "8": {
+              "mean": 0.054550405116975176,
+              "std": 0.017694295918678406
+            },
+            "16": {
+              "mean": 0.1177304349344972,
+              "std": 0.03269601071057351
+            },
+            "32": {
+              "mean": 0.20169083490155618,
+              "std": 0.04684543204728684
+            }
+          },
+          "3": {
+            "2": {
+              "mean": 0.008773837764090842,
+              "std": 0.006729935231496166
+            },
+            "4": {
+              "mean": 0.022677678307471447,
+              "std": 0.010889510024551534
+            },
+            "8": {
+              "mean": 0.05455499580467207,
+              "std": 0.017692414066109854
+            },
+            "16": {
+              "mean": 0.11777321001814464,
+              "std": 0.03271929896524449
+            },
+            "32": {
+              "mean": 0.20168737524707042,
+              "std": 0.0468490072973871
+            }
+          },
+          "inf": {
+            "2": {
+              "mean": 0.008773837764090842,
+              "std": 0.006729935231496166
+            },
+            "4": {
+              "mean": 0.022677678307471447,
+              "std": 0.010889510024551534
+            },
+            "8": {
+              "mean": 0.05455499580467207,
+              "std": 0.017692414066109854
+            },
+            "16": {
+              "mean": 0.11777321001814464,
+              "std": 0.03271929896524449
+            },
+            "32": {
+              "mean": 0.20168737524707042,
+              "std": 0.0468490072973871
+            }
+          }
+        },
+        "collusion_leakage": {
+          "0.5": {
+            "mean": 0.023401260281193714,
+            "std": 0.01091581092570619
+          },
+          "0.75": {
+            "mean": 0.021908735142059564,
+            "std": 0.010092773628559685
+          },
+          "1": {
+            "mean": 0.0194980548669536,
+            "std": 0.009147999212307353
+          },
+          "1.25": {
+            "mean": 0.018999446229025618,
+            "std": 0.008892069052468818
+          },
+          "1.5": {
+            "mean": 0.01900110713620353,
+            "std": 0.008724276871833721
+          },
+          "2": {
+            "mean": 0.019157011609310933,
+            "std": 0.00839383837343216
+          },
+          "3": {
+            "mean": 0.019509964437711847,
+            "std": 0.007779145459945445
+          },
+          "inf": {
+            "mean": 0.020098688598917003,
+            "std": 0.006940713071029178
+          }
+        }
+      },
+      "grid": [
+        {
+          "kappa": "0.5",
+          "burn": 0.25,
+          "fidelity": 0.8730062779523902,
+          "sybil_effective_leakage": 0.20211451200297295,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04211451200297295,
+          "tempos_to_recoup": 0.7916304396670266,
+          "collusion_leakage": 0.023401260281193714,
+          "worst_case_leakage": 0.20211451200297295
+        },
+        {
+          "kappa": "0.5",
+          "burn": 0.5,
+          "fidelity": 0.8730062779523902,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.023401260281193714,
+          "worst_case_leakage": 0.023401260281193714
+        },
+        {
+          "kappa": "0.5",
+          "burn": 1.0,
+          "fidelity": 0.8730062779523902,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.023401260281193714,
+          "worst_case_leakage": 0.023401260281193714
+        },
+        {
+          "kappa": "0.5",
+          "burn": 2.0,
+          "fidelity": 0.8730062779523902,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.023401260281193714,
+          "worst_case_leakage": 0.023401260281193714
+        },
+        {
+          "kappa": "0.5",
+          "burn": 4.0,
+          "fidelity": 0.8730062779523902,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.023401260281193714,
+          "worst_case_leakage": 0.023401260281193714
+        },
+        {
+          "kappa": "0.5",
+          "burn": 8.0,
+          "fidelity": 0.8730062779523902,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.023401260281193714,
+          "worst_case_leakage": 0.023401260281193714
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.25,
+          "fidelity": 0.8730820855378638,
+          "sybil_effective_leakage": 0.20215473175285686,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04215473175285686,
+          "tempos_to_recoup": 0.7914729406166318,
+          "collusion_leakage": 0.021908735142059564,
+          "worst_case_leakage": 0.20215473175285686
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.5,
+          "fidelity": 0.8730820855378638,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021908735142059564,
+          "worst_case_leakage": 0.021908735142059564
+        },
+        {
+          "kappa": "0.75",
+          "burn": 1.0,
+          "fidelity": 0.8730820855378638,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021908735142059564,
+          "worst_case_leakage": 0.021908735142059564
+        },
+        {
+          "kappa": "0.75",
+          "burn": 2.0,
+          "fidelity": 0.8730820855378638,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021908735142059564,
+          "worst_case_leakage": 0.021908735142059564
+        },
+        {
+          "kappa": "0.75",
+          "burn": 4.0,
+          "fidelity": 0.8730820855378638,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021908735142059564,
+          "worst_case_leakage": 0.021908735142059564
+        },
+        {
+          "kappa": "0.75",
+          "burn": 8.0,
+          "fidelity": 0.8730820855378638,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021908735142059564,
+          "worst_case_leakage": 0.021908735142059564
+        },
+        {
+          "kappa": "1",
+          "burn": 0.25,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.20151082305057982,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04151082305057982,
+          "tempos_to_recoup": 0.7940020172506542,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.20151082305057982
+        },
+        {
+          "kappa": "1",
+          "burn": 0.5,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.0194980548669536
+        },
+        {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.0194980548669536
+        },
+        {
+          "kappa": "1",
+          "burn": 2.0,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.0194980548669536
+        },
+        {
+          "kappa": "1",
+          "burn": 4.0,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.0194980548669536
+        },
+        {
+          "kappa": "1",
+          "burn": 8.0,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.0194980548669536
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.25,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.20154125692734395,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04154125692734395,
+          "tempos_to_recoup": 0.7938821184273964,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.20154125692734395
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.5,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        {
+          "kappa": "1.25",
+          "burn": 1.0,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        {
+          "kappa": "1.25",
+          "burn": 2.0,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        {
+          "kappa": "1.25",
+          "burn": 4.0,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        {
+          "kappa": "1.25",
+          "burn": 8.0,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.25,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.20157048639970107,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04157048639970107,
+          "tempos_to_recoup": 0.7937669986206735,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.20157048639970107
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.01900110713620353
+        },
+        {
+          "kappa": "1.5",
+          "burn": 1.0,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.01900110713620353
+        },
+        {
+          "kappa": "1.5",
+          "burn": 2.0,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.01900110713620353
+        },
+        {
+          "kappa": "1.5",
+          "burn": 4.0,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.01900110713620353
+        },
+        {
+          "kappa": "1.5",
+          "burn": 8.0,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.01900110713620353
+        },
+        {
+          "kappa": "2",
+          "burn": 0.25,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.20169083490155618,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04169083490155617,
+          "tempos_to_recoup": 0.7932933595028988,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.20169083490155618
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.019157011609310933
+        },
+        {
+          "kappa": "2",
+          "burn": 1.0,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.019157011609310933
+        },
+        {
+          "kappa": "2",
+          "burn": 2.0,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.019157011609310933
+        },
+        {
+          "kappa": "2",
+          "burn": 4.0,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.019157011609310933
+        },
+        {
+          "kappa": "2",
+          "burn": 8.0,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.019157011609310933
+        },
+        {
+          "kappa": "3",
+          "burn": 0.25,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.20168737524707042,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04168737524707042,
+          "tempos_to_recoup": 0.7933069673002453,
+          "collusion_leakage": 0.019509964437711847,
+          "worst_case_leakage": 0.20168737524707042
+        },
+        {
+          "kappa": "3",
+          "burn": 0.5,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019509964437711847,
+          "worst_case_leakage": 0.019509964437711847
+        },
+        {
+          "kappa": "3",
+          "burn": 1.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019509964437711847,
+          "worst_case_leakage": 0.019509964437711847
+        },
+        {
+          "kappa": "3",
+          "burn": 2.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019509964437711847,
+          "worst_case_leakage": 0.019509964437711847
+        },
+        {
+          "kappa": "3",
+          "burn": 4.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019509964437711847,
+          "worst_case_leakage": 0.019509964437711847
+        },
+        {
+          "kappa": "3",
+          "burn": 8.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019509964437711847,
+          "worst_case_leakage": 0.019509964437711847
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.25,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.20168737524707042,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04168737524707042,
+          "tempos_to_recoup": 0.7933069673002453,
+          "collusion_leakage": 0.020098688598917003,
+          "worst_case_leakage": 0.20168737524707042
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.5,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020098688598917003,
+          "worst_case_leakage": 0.020098688598917003
+        },
+        {
+          "kappa": "inf",
+          "burn": 1.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020098688598917003,
+          "worst_case_leakage": 0.020098688598917003
+        },
+        {
+          "kappa": "inf",
+          "burn": 2.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020098688598917003,
+          "worst_case_leakage": 0.020098688598917003
+        },
+        {
+          "kappa": "inf",
+          "burn": 4.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020098688598917003,
+          "worst_case_leakage": 0.020098688598917003
+        },
+        {
+          "kappa": "inf",
+          "burn": 8.0,
+          "fidelity": 0.8986402156066567,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020098688598917003,
+          "worst_case_leakage": 0.020098688598917003
+        }
+      ],
+      "pareto_frontier": [
+        {
+          "kappa": "1.25",
+          "burn": 0.5,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.8984296604130624,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.01900110713620353,
+          "worst_case_leakage": 0.01900110713620353
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.8986875605193825,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019157011609310933,
+          "worst_case_leakage": 0.019157011609310933
+        }
+      ],
+      "recommendation": {
+        "fidelity_floor": 0.8840865950515665,
+        "leakage_ceiling": 0.0194980548669536,
+        "default_point": {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.8840865950515665,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0194980548669536,
+          "worst_case_leakage": 0.0194980548669536
+        },
+        "min_worst_case_leakage": 0.018999446229025618,
+        "qualifying_points": [
+          {
+            "kappa": "1",
+            "burn": 0.5,
+            "fidelity": 0.8840865950515665,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.0194980548669536,
+            "worst_case_leakage": 0.0194980548669536
+          },
+          {
+            "kappa": "1",
+            "burn": 1.0,
+            "fidelity": 0.8840865950515665,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.0194980548669536,
+            "worst_case_leakage": 0.0194980548669536
+          },
+          {
+            "kappa": "1",
+            "burn": 2.0,
+            "fidelity": 0.8840865950515665,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.0194980548669536,
+            "worst_case_leakage": 0.0194980548669536
+          },
+          {
+            "kappa": "1",
+            "burn": 4.0,
+            "fidelity": 0.8840865950515665,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.0194980548669536,
+            "worst_case_leakage": 0.0194980548669536
+          },
+          {
+            "kappa": "1",
+            "burn": 8.0,
+            "fidelity": 0.8840865950515665,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.0194980548669536,
+            "worst_case_leakage": 0.0194980548669536
+          },
+          {
+            "kappa": "1.25",
+            "burn": 0.5,
+            "fidelity": 0.8967458404000546,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.018999446229025618,
+            "worst_case_leakage": 0.018999446229025618
+          },
+          {
+            "kappa": "1.25",
+            "burn": 1.0,
+            "fidelity": 0.8967458404000546,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.018999446229025618,
+            "worst_case_leakage": 0.018999446229025618
+          },
+          {
+            "kappa": "1.25",
+            "burn": 2.0,
+            "fidelity": 0.8967458404000546,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.018999446229025618,
+            "worst_case_leakage": 0.018999446229025618
+          },
+          {
+            "kappa": "1.25",
+            "burn": 4.0,
+            "fidelity": 0.8967458404000546,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.018999446229025618,
+            "worst_case_leakage": 0.018999446229025618
+          },
+          {
+            "kappa": "1.25",
+            "burn": 8.0,
+            "fidelity": 0.8967458404000546,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.018999446229025618,
+            "worst_case_leakage": 0.018999446229025618
+          },
+          {
+            "kappa": "1.5",
+            "burn": 0.5,
+            "fidelity": 0.8984296604130624,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01900110713620353,
+            "worst_case_leakage": 0.01900110713620353
+          },
+          {
+            "kappa": "1.5",
+            "burn": 1.0,
+            "fidelity": 0.8984296604130624,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01900110713620353,
+            "worst_case_leakage": 0.01900110713620353
+          },
+          {
+            "kappa": "1.5",
+            "burn": 2.0,
+            "fidelity": 0.8984296604130624,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01900110713620353,
+            "worst_case_leakage": 0.01900110713620353
+          },
+          {
+            "kappa": "1.5",
+            "burn": 4.0,
+            "fidelity": 0.8984296604130624,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01900110713620353,
+            "worst_case_leakage": 0.01900110713620353
+          },
+          {
+            "kappa": "1.5",
+            "burn": 8.0,
+            "fidelity": 0.8984296604130624,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.01900110713620353,
+            "worst_case_leakage": 0.01900110713620353
+          },
+          {
+            "kappa": "2",
+            "burn": 0.5,
+            "fidelity": 0.8986875605193825,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019157011609310933,
+            "worst_case_leakage": 0.019157011609310933
+          },
+          {
+            "kappa": "2",
+            "burn": 1.0,
+            "fidelity": 0.8986875605193825,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019157011609310933,
+            "worst_case_leakage": 0.019157011609310933
+          },
+          {
+            "kappa": "2",
+            "burn": 2.0,
+            "fidelity": 0.8986875605193825,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019157011609310933,
+            "worst_case_leakage": 0.019157011609310933
+          },
+          {
+            "kappa": "2",
+            "burn": 4.0,
+            "fidelity": 0.8986875605193825,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019157011609310933,
+            "worst_case_leakage": 0.019157011609310933
+          },
+          {
+            "kappa": "2",
+            "burn": 8.0,
+            "fidelity": 0.8986875605193825,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019157011609310933,
+            "worst_case_leakage": 0.019157011609310933
+          }
+        ],
+        "chosen": {
+          "kappa": "1.25",
+          "burn": 1.0,
+          "fidelity": 0.8967458404000546,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.018999446229025618,
+          "worst_case_leakage": 0.018999446229025618
+        },
+        "chosen_kappa_breakeven_burn": 0.36512280257915963,
+        "burn_safety_factor": 2.0
+      },
+      "sybil_breakeven_burn_by_kappa": {
+        "0.5": 0.36600329661276865,
+        "0.75": 0.3653639067645666,
+        "1": 0.360732950734331,
+        "1.25": 0.36512280257915963,
+        "1.5": 0.367262942306813,
+        "2": 0.36790760917030374,
+        "3": 0.368041281306702,
+        "inf": 0.368041281306702
+      }
+    },
+    "netuid19 (real)": {
+      "label": "netuid19 (real)",
+      "params": {
+        "n_miners": 244,
+        "n_validators": 12,
+        "stake_sigma": 4.813454813210114,
+        "obs_noise": 0.35
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "evaluation": {
+        "fidelity": {
+          "0.5": {
+            "mean": 0.8731116093014585,
+            "std": 0.027615572225549948
+          },
+          "0.75": {
+            "mean": 0.8733127377188243,
+            "std": 0.027491294723819375
+          },
+          "1": {
+            "mean": 0.8872424554348264,
+            "std": 0.02802257318240071
+          },
+          "1.25": {
+            "mean": 0.9025157621991002,
+            "std": 0.030326239894111498
+          },
+          "1.5": {
+            "mean": 0.9049020221336119,
+            "std": 0.0318171629921876
+          },
+          "2": {
+            "mean": 0.9052134934172866,
+            "std": 0.03199828009924789
+          },
+          "3": {
+            "mean": 0.9051758037816267,
+            "std": 0.031950758513397036
+          },
+          "inf": {
+            "mean": 0.9051758037816267,
+            "std": 0.031950758513397036
+          }
+        },
+        "sybil_leakage": {
+          "0.5": {
+            "2": {
+              "mean": 0.004521214804673649,
+              "std": 0.008267793056311397
+            },
+            "4": {
+              "mean": 0.022286653210909294,
+              "std": 0.014562309235305103
+            },
+            "8": {
+              "mean": 0.050909022383901534,
+              "std": 0.021786620881888225
+            },
+            "16": {
+              "mean": 0.10418589923348469,
+              "std": 0.036822666185063094
+            },
+            "32": {
+              "mean": 0.2053682406012852,
+              "std": 0.0582429033426727
+            }
+          },
+          "0.75": {
+            "2": {
+              "mean": 0.004458049021055706,
+              "std": 0.008110490796815771
+            },
+            "4": {
+              "mean": 0.022291291153640015,
+              "std": 0.014557801180567957
+            },
+            "8": {
+              "mean": 0.05090818371728632,
+              "std": 0.021785650146007123
+            },
+            "16": {
+              "mean": 0.10416353832804633,
+              "std": 0.036730271031657866
+            },
+            "32": {
+              "mean": 0.20535688196356855,
+              "std": 0.058169577026377046
+            }
+          },
+          "1": {
+            "2": {
+              "mean": 0.004742756607870748,
+              "std": 0.007002247201594581
+            },
+            "4": {
+              "mean": 0.022125798198081994,
+              "std": 0.013108523584432097
+            },
+            "8": {
+              "mean": 0.05070896951482255,
+              "std": 0.020697084310813144
+            },
+            "16": {
+              "mean": 0.10491828052423124,
+              "std": 0.03338787161165287
+            },
+            "32": {
+              "mean": 0.20507605440478724,
+              "std": 0.052444843843793304
+            }
+          },
+          "1.25": {
+            "2": {
+              "mean": 0.005153536027211305,
+              "std": 0.006222407494253359
+            },
+            "4": {
+              "mean": 0.022778765930377247,
+              "std": 0.012026376884927128
+            },
+            "8": {
+              "mean": 0.05090398704457302,
+              "std": 0.01952894426425762
+            },
+            "16": {
+              "mean": 0.10767380268734213,
+              "std": 0.030924207290837922
+            },
+            "32": {
+              "mean": 0.2037106233861235,
+              "std": 0.05031942450402516
+            }
+          },
+          "1.5": {
+            "2": {
+              "mean": 0.005299472199667437,
+              "std": 0.005984718139523151
+            },
+            "4": {
+              "mean": 0.023072984367604514,
+              "std": 0.01187244615545098
+            },
+            "8": {
+              "mean": 0.05110806190547795,
+              "std": 0.019260007324264083
+            },
+            "16": {
+              "mean": 0.10828453651293697,
+              "std": 0.030738276929453825
+            },
+            "32": {
+              "mean": 0.20365897703043934,
+              "std": 0.0504652171108259
+            }
+          },
+          "2": {
+            "2": {
+              "mean": 0.005340547839258107,
+              "std": 0.005896899818421109
+            },
+            "4": {
+              "mean": 0.02336059384862608,
+              "std": 0.011919142517835482
+            },
+            "8": {
+              "mean": 0.051333609989338,
+              "std": 0.019109400500931534
+            },
+            "16": {
+              "mean": 0.10839385595788911,
+              "std": 0.03075002277055043
+            },
+            "32": {
+              "mean": 0.203705625606423,
+              "std": 0.05056135614254691
+            }
+          },
+          "3": {
+            "2": {
+              "mean": 0.0053401348683197415,
+              "std": 0.005897360419654806
+            },
+            "4": {
+              "mean": 0.023427266921052577,
+              "std": 0.011906353209260544
+            },
+            "8": {
+              "mean": 0.051352981073432044,
+              "std": 0.019103268618273946
+            },
+            "16": {
+              "mean": 0.10838833803029473,
+              "std": 0.030752065886662183
+            },
+            "32": {
+              "mean": 0.20368100055425634,
+              "std": 0.050554462736924294
+            }
+          },
+          "inf": {
+            "2": {
+              "mean": 0.005340344591868393,
+              "std": 0.005897280027816375
+            },
+            "4": {
+              "mean": 0.023427266921052577,
+              "std": 0.011906353209260544
+            },
+            "8": {
+              "mean": 0.051352981073432044,
+              "std": 0.019103268618273946
+            },
+            "16": {
+              "mean": 0.10838833803029473,
+              "std": 0.030752065886662183
+            },
+            "32": {
+              "mean": 0.20368100055425634,
+              "std": 0.050554462736924294
+            }
+          }
+        },
+        "collusion_leakage": {
+          "0.5": {
+            "mean": 0.02206170988815194,
+            "std": 0.011182431702080886
+          },
+          "0.75": {
+            "mean": 0.021270626884604737,
+            "std": 0.010665583731736721
+          },
+          "1": {
+            "mean": 0.019469317060873088,
+            "std": 0.010154109757814743
+          },
+          "1.25": {
+            "mean": 0.019136094985711213,
+            "std": 0.009949928828802999
+          },
+          "1.5": {
+            "mean": 0.019196700259257665,
+            "std": 0.009759961866831214
+          },
+          "2": {
+            "mean": 0.019409739788220658,
+            "std": 0.009377650608936151
+          },
+          "3": {
+            "mean": 0.0198094835075551,
+            "std": 0.008756825778266523
+          },
+          "inf": {
+            "mean": 0.020638172588943845,
+            "std": 0.007709318319197261
+          }
+        }
+      },
+      "grid": [
+        {
+          "kappa": "0.5",
+          "burn": 0.25,
+          "fidelity": 0.8731116093014585,
+          "sybil_effective_leakage": 0.2053682406012852,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04536824060128519,
+          "tempos_to_recoup": 0.7790883319229192,
+          "collusion_leakage": 0.02206170988815194,
+          "worst_case_leakage": 0.2053682406012852
+        },
+        {
+          "kappa": "0.5",
+          "burn": 0.5,
+          "fidelity": 0.8731116093014585,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02206170988815194,
+          "worst_case_leakage": 0.02206170988815194
+        },
+        {
+          "kappa": "0.5",
+          "burn": 1.0,
+          "fidelity": 0.8731116093014585,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02206170988815194,
+          "worst_case_leakage": 0.02206170988815194
+        },
+        {
+          "kappa": "0.5",
+          "burn": 2.0,
+          "fidelity": 0.8731116093014585,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02206170988815194,
+          "worst_case_leakage": 0.02206170988815194
+        },
+        {
+          "kappa": "0.5",
+          "burn": 4.0,
+          "fidelity": 0.8731116093014585,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02206170988815194,
+          "worst_case_leakage": 0.02206170988815194
+        },
+        {
+          "kappa": "0.5",
+          "burn": 8.0,
+          "fidelity": 0.8731116093014585,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.02206170988815194,
+          "worst_case_leakage": 0.02206170988815194
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.25,
+          "fidelity": 0.8733127377188243,
+          "sybil_effective_leakage": 0.20535688196356855,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.045356881963568546,
+          "tempos_to_recoup": 0.7791314246209917,
+          "collusion_leakage": 0.021270626884604737,
+          "worst_case_leakage": 0.20535688196356855
+        },
+        {
+          "kappa": "0.75",
+          "burn": 0.5,
+          "fidelity": 0.8733127377188243,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021270626884604737,
+          "worst_case_leakage": 0.021270626884604737
+        },
+        {
+          "kappa": "0.75",
+          "burn": 1.0,
+          "fidelity": 0.8733127377188243,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021270626884604737,
+          "worst_case_leakage": 0.021270626884604737
+        },
+        {
+          "kappa": "0.75",
+          "burn": 2.0,
+          "fidelity": 0.8733127377188243,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021270626884604737,
+          "worst_case_leakage": 0.021270626884604737
+        },
+        {
+          "kappa": "0.75",
+          "burn": 4.0,
+          "fidelity": 0.8733127377188243,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021270626884604737,
+          "worst_case_leakage": 0.021270626884604737
+        },
+        {
+          "kappa": "0.75",
+          "burn": 8.0,
+          "fidelity": 0.8733127377188243,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.021270626884604737,
+          "worst_case_leakage": 0.021270626884604737
+        },
+        {
+          "kappa": "1",
+          "burn": 0.25,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.20507605440478724,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.045076054404787236,
+          "tempos_to_recoup": 0.7801983535541681,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.20507605440478724
+        },
+        {
+          "kappa": "1",
+          "burn": 0.5,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.019469317060873088
+        },
+        {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.019469317060873088
+        },
+        {
+          "kappa": "1",
+          "burn": 2.0,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.019469317060873088
+        },
+        {
+          "kappa": "1",
+          "burn": 4.0,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.019469317060873088
+        },
+        {
+          "kappa": "1",
+          "burn": 8.0,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.019469317060873088
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.25,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.2037106233861235,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.0437106233861235,
+          "tempos_to_recoup": 0.7854278649804525,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.2037106233861235
+        },
+        {
+          "kappa": "1.25",
+          "burn": 0.5,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        {
+          "kappa": "1.25",
+          "burn": 1.0,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        {
+          "kappa": "1.25",
+          "burn": 2.0,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        {
+          "kappa": "1.25",
+          "burn": 4.0,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        {
+          "kappa": "1.25",
+          "burn": 8.0,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.25,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.20365897703043934,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04365897703043933,
+          "tempos_to_recoup": 0.7856270434673058,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.20365897703043934
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.019196700259257665
+        },
+        {
+          "kappa": "1.5",
+          "burn": 1.0,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.019196700259257665
+        },
+        {
+          "kappa": "1.5",
+          "burn": 2.0,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.019196700259257665
+        },
+        {
+          "kappa": "1.5",
+          "burn": 4.0,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.019196700259257665
+        },
+        {
+          "kappa": "1.5",
+          "burn": 8.0,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.019196700259257665
+        },
+        {
+          "kappa": "2",
+          "burn": 0.25,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.203705625606423,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04370562560642299,
+          "tempos_to_recoup": 0.7854471349217126,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.203705625606423
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.019409739788220658
+        },
+        {
+          "kappa": "2",
+          "burn": 1.0,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.019409739788220658
+        },
+        {
+          "kappa": "2",
+          "burn": 2.0,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.019409739788220658
+        },
+        {
+          "kappa": "2",
+          "burn": 4.0,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.019409739788220658
+        },
+        {
+          "kappa": "2",
+          "burn": 8.0,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.019409739788220658
+        },
+        {
+          "kappa": "3",
+          "burn": 0.25,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.20368100055425634,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04368100055425633,
+          "tempos_to_recoup": 0.7855420955543635,
+          "collusion_leakage": 0.0198094835075551,
+          "worst_case_leakage": 0.20368100055425634
+        },
+        {
+          "kappa": "3",
+          "burn": 0.5,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0198094835075551,
+          "worst_case_leakage": 0.0198094835075551
+        },
+        {
+          "kappa": "3",
+          "burn": 1.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0198094835075551,
+          "worst_case_leakage": 0.0198094835075551
+        },
+        {
+          "kappa": "3",
+          "burn": 2.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0198094835075551,
+          "worst_case_leakage": 0.0198094835075551
+        },
+        {
+          "kappa": "3",
+          "burn": 4.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0198094835075551,
+          "worst_case_leakage": 0.0198094835075551
+        },
+        {
+          "kappa": "3",
+          "burn": 8.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.0198094835075551,
+          "worst_case_leakage": 0.0198094835075551
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.25,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.20368100055425634,
+          "sybil_k_star": 32,
+          "sybil_net_benefit": 0.04368100055425633,
+          "tempos_to_recoup": 0.7855420955543635,
+          "collusion_leakage": 0.020638172588943845,
+          "worst_case_leakage": 0.20368100055425634
+        },
+        {
+          "kappa": "inf",
+          "burn": 0.5,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020638172588943845,
+          "worst_case_leakage": 0.020638172588943845
+        },
+        {
+          "kappa": "inf",
+          "burn": 1.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020638172588943845,
+          "worst_case_leakage": 0.020638172588943845
+        },
+        {
+          "kappa": "inf",
+          "burn": 2.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020638172588943845,
+          "worst_case_leakage": 0.020638172588943845
+        },
+        {
+          "kappa": "inf",
+          "burn": 4.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020638172588943845,
+          "worst_case_leakage": 0.020638172588943845
+        },
+        {
+          "kappa": "inf",
+          "burn": 8.0,
+          "fidelity": 0.9051758037816267,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.020638172588943845,
+          "worst_case_leakage": 0.020638172588943845
+        }
+      ],
+      "pareto_frontier": [
+        {
+          "kappa": "1.25",
+          "burn": 0.5,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        {
+          "kappa": "1.5",
+          "burn": 0.5,
+          "fidelity": 0.9049020221336119,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019196700259257665,
+          "worst_case_leakage": 0.019196700259257665
+        },
+        {
+          "kappa": "2",
+          "burn": 0.5,
+          "fidelity": 0.9052134934172866,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019409739788220658,
+          "worst_case_leakage": 0.019409739788220658
+        }
+      ],
+      "recommendation": {
+        "fidelity_floor": 0.8872424554348264,
+        "leakage_ceiling": 0.019469317060873088,
+        "default_point": {
+          "kappa": "1",
+          "burn": 1.0,
+          "fidelity": 0.8872424554348264,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019469317060873088,
+          "worst_case_leakage": 0.019469317060873088
+        },
+        "min_worst_case_leakage": 0.019136094985711213,
+        "qualifying_points": [
+          {
+            "kappa": "1",
+            "burn": 0.5,
+            "fidelity": 0.8872424554348264,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019469317060873088,
+            "worst_case_leakage": 0.019469317060873088
+          },
+          {
+            "kappa": "1",
+            "burn": 1.0,
+            "fidelity": 0.8872424554348264,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019469317060873088,
+            "worst_case_leakage": 0.019469317060873088
+          },
+          {
+            "kappa": "1",
+            "burn": 2.0,
+            "fidelity": 0.8872424554348264,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019469317060873088,
+            "worst_case_leakage": 0.019469317060873088
+          },
+          {
+            "kappa": "1",
+            "burn": 4.0,
+            "fidelity": 0.8872424554348264,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019469317060873088,
+            "worst_case_leakage": 0.019469317060873088
+          },
+          {
+            "kappa": "1",
+            "burn": 8.0,
+            "fidelity": 0.8872424554348264,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019469317060873088,
+            "worst_case_leakage": 0.019469317060873088
+          },
+          {
+            "kappa": "1.25",
+            "burn": 0.5,
+            "fidelity": 0.9025157621991002,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019136094985711213,
+            "worst_case_leakage": 0.019136094985711213
+          },
+          {
+            "kappa": "1.25",
+            "burn": 1.0,
+            "fidelity": 0.9025157621991002,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019136094985711213,
+            "worst_case_leakage": 0.019136094985711213
+          },
+          {
+            "kappa": "1.25",
+            "burn": 2.0,
+            "fidelity": 0.9025157621991002,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019136094985711213,
+            "worst_case_leakage": 0.019136094985711213
+          },
+          {
+            "kappa": "1.25",
+            "burn": 4.0,
+            "fidelity": 0.9025157621991002,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019136094985711213,
+            "worst_case_leakage": 0.019136094985711213
+          },
+          {
+            "kappa": "1.25",
+            "burn": 8.0,
+            "fidelity": 0.9025157621991002,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019136094985711213,
+            "worst_case_leakage": 0.019136094985711213
+          },
+          {
+            "kappa": "1.5",
+            "burn": 0.5,
+            "fidelity": 0.9049020221336119,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019196700259257665,
+            "worst_case_leakage": 0.019196700259257665
+          },
+          {
+            "kappa": "1.5",
+            "burn": 1.0,
+            "fidelity": 0.9049020221336119,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019196700259257665,
+            "worst_case_leakage": 0.019196700259257665
+          },
+          {
+            "kappa": "1.5",
+            "burn": 2.0,
+            "fidelity": 0.9049020221336119,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019196700259257665,
+            "worst_case_leakage": 0.019196700259257665
+          },
+          {
+            "kappa": "1.5",
+            "burn": 4.0,
+            "fidelity": 0.9049020221336119,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019196700259257665,
+            "worst_case_leakage": 0.019196700259257665
+          },
+          {
+            "kappa": "1.5",
+            "burn": 8.0,
+            "fidelity": 0.9049020221336119,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019196700259257665,
+            "worst_case_leakage": 0.019196700259257665
+          },
+          {
+            "kappa": "2",
+            "burn": 0.5,
+            "fidelity": 0.9052134934172866,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019409739788220658,
+            "worst_case_leakage": 0.019409739788220658
+          },
+          {
+            "kappa": "2",
+            "burn": 1.0,
+            "fidelity": 0.9052134934172866,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019409739788220658,
+            "worst_case_leakage": 0.019409739788220658
+          },
+          {
+            "kappa": "2",
+            "burn": 2.0,
+            "fidelity": 0.9052134934172866,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019409739788220658,
+            "worst_case_leakage": 0.019409739788220658
+          },
+          {
+            "kappa": "2",
+            "burn": 4.0,
+            "fidelity": 0.9052134934172866,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019409739788220658,
+            "worst_case_leakage": 0.019409739788220658
+          },
+          {
+            "kappa": "2",
+            "burn": 8.0,
+            "fidelity": 0.9052134934172866,
+            "sybil_effective_leakage": 0.0,
+            "sybil_k_star": 0,
+            "sybil_net_benefit": 0.0,
+            "tempos_to_recoup": null,
+            "collusion_leakage": 0.019409739788220658,
+            "worst_case_leakage": 0.019409739788220658
+          }
+        ],
+        "chosen": {
+          "kappa": "1.25",
+          "burn": 1.0,
+          "fidelity": 0.9025157621991002,
+          "sybil_effective_leakage": 0.0,
+          "sybil_k_star": 0,
+          "sybil_net_benefit": 0.0,
+          "tempos_to_recoup": null,
+          "collusion_leakage": 0.019136094985711213,
+          "worst_case_leakage": 0.019136094985711213
+        },
+        "chosen_kappa_breakeven_burn": 0.33648063339794415,
+        "burn_safety_factor": 2.0
+      },
+      "sybil_breakeven_burn_by_kappa": {
+        "0.5": 0.32558093510463965,
+        "0.75": 0.3255110572751448,
+        "1": 0.3278696266382226,
+        "1.25": 0.33648063339794415,
+        "1.5": 0.33838917660292805,
+        "2": 0.3387307998684035,
+        "3": 0.338713556344671,
+        "inf": 0.338713556344671
+      }
+    }
+  }
+}
