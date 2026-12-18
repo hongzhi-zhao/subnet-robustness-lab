@@ -28,17 +28,38 @@ def load_snapshot(path: str) -> dict:
     return snap
 
 
+def _validator_stakes(neurons: list) -> np.ndarray:
+    """Stakes that carry consensus weight.
+
+    Live metagraph snapshots carry ``validator_permit``: only permit
+    holders set weights, so their stake distribution is the one the
+    model's ``stake_sigma`` must match. Snapshots without permit data
+    (e.g. the synthetic generator) fall back to all staked neurons.
+    """
+    if any("validator_permit" in n for n in neurons):
+        stakes = np.array([float(n.get("stake", 0.0)) for n in neurons
+                           if n.get("validator_permit")])
+    else:
+        stakes = np.array([float(n.get("stake", 0.0)) for n in neurons])
+    return stakes[stakes > 0]
+
+
 def params_from_snapshot(snap: dict, base: SubnetParams | None = None) -> SubnetParams:
     base = base or SubnetParams()
     neurons = snap["neurons"]
-    stakes = np.array([float(n.get("stake", 0.0)) for n in neurons])
-    stakes = stakes[stakes > 0]
-    if len(stakes) < 4:
+    val_stakes = _validator_stakes(neurons)
+    if len(val_stakes) < 4:
         raise ValueError("snapshot has too few staked neurons to calibrate")
-    log_stake = np.log(stakes)
+    if any("validator_permit" in n for n in neurons):
+        n_validators = int(sum(1 for n in neurons if n.get("validator_permit")))
+        n_miners = len(neurons) - n_validators
+    else:
+        n_validators = len(val_stakes)
+        n_miners = len(neurons)
+    log_stake = np.log(val_stakes)
     return SubnetParams(
-        n_miners=len(neurons),
-        n_validators=len(stakes),
+        n_miners=n_miners,
+        n_validators=n_validators,
         quality_alpha=base.quality_alpha,
         quality_beta=base.quality_beta,
         stake_sigma=float(log_stake.std()),
@@ -46,6 +67,39 @@ def params_from_snapshot(snap: dict, base: SubnetParams | None = None) -> Subnet
         clip_kappa=base.clip_kappa,
         emission=base.emission,
     )
+
+
+def snapshot_stats(snap: dict) -> dict:
+    """Descriptive concentration stats for a snapshot (report/comparison use)."""
+    neurons = snap["neurons"]
+    stakes = np.array([float(n.get("stake", 0.0)) for n in neurons])
+    incentives = np.array([float(n.get("incentive", 0.0)) for n in neurons])
+    val_stakes = _validator_stakes(neurons)
+
+    def top_share(values: np.ndarray, k: int = 10) -> float:
+        total = values.sum()
+        if total <= 0 or len(values) == 0:
+            return 0.0
+        return float(np.sort(values)[::-1][:k].sum() / total)
+
+    def sigma(values: np.ndarray) -> float:
+        v = values[values > 0]
+        return float(np.log(v).std()) if len(v) >= 2 else 0.0
+
+    return {
+        "netuid": snap.get("netuid"),
+        "synthetic": bool(snap.get("synthetic", False)),
+        "n_neurons": len(neurons),
+        "n_validators": int(sum(1 for n in neurons if n.get("validator_permit")))
+        if any("validator_permit" in n for n in neurons) else int((stakes > 0).sum()),
+        "stake_sigma_validators": sigma(val_stakes),
+        "stake_sigma_all_staked": sigma(stakes),
+        "stake_top10_share": top_share(stakes),
+        "validator_stake_top10_share": top_share(val_stakes),
+        "incentive_top10_share": top_share(incentives),
+        "incentive_zero_share": float((incentives <= 0).mean()) if len(incentives) else 0.0,
+        "total_stake": float(stakes.sum()),
+    }
 
 
 def synthetic_snapshot(netuid: int = 0, n_neurons: int = 128,

@@ -52,6 +52,22 @@ per-neuron stake/incentive; see `lab/calibration.py`):
 python -m lab.cli report --snapshot my_metagraph.json --outdir examples-calibrated
 ```
 
+Fetch a live snapshot read-only from a public Subtensor endpoint
+(no wallet, no TAO; requires `substrate-interface` and websocket
+egress):
+
+```bash
+pip install substrate-interface
+python -m lab.fetch_metagraph --netuids 1 8 19 --outdir examples-live
+python -m lab.cli report --snapshot examples-live/snapshot_netuid1.json --outdir examples-live/netuid1
+```
+
+Snapshots record their source, fetch time, and block height, and
+carry `synthetic: false`. Calibration uses validator-permit holders
+for stake concentration when permit data is present. Status of the
+live fetch and the offline pipeline verification:
+`examples-live/FETCH_STATUS.md` and `examples-live-offline/`.
+
 Run the smoke tests:
 
 ```bash
@@ -130,6 +146,12 @@ observed scores).
 ## Roadmap
 
 - Real metagraph calibration against live subnets (read-only RPC).
+  Fetch tooling implemented (`lab/fetch_metagraph.py`) and the
+  calibration pipeline verified offline on labeled synthetic
+  fixtures (`examples-live-offline/`); the live fetch runs with one
+  command wherever websocket egress is available
+  (`examples-live/FETCH_STATUS.md`). Until real snapshots land, all
+  calibrated numbers here come from synthetic snapshots.
 - Bond-accumulation dynamics across tempos (multi-round attacks).
 - Mechanism search: sweep clip kappa and registration burn jointly and
   report the Pareto frontier of leakage vs honest-signal fidelity.
@@ -143,6 +165,7 @@ lab/scenarios.py    honest baseline + four attacks
 lab/metrics.py      leakage, retention, split-half, shrinkage, cost, reversal
 lab/engine.py       multi-seed runs and the collusion sweep
 lab/calibration.py  metagraph snapshot loading and parameter calibration
+lab/fetch_metagraph.py  read-only live metagraph fetch (public RPC)
 lab/report.py       charts + markdown report
 lab/cli.py          command-line interface
 run_demo.py         one-command full run

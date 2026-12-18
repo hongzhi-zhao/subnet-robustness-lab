@@ -83,9 +83,23 @@ reversals, breakevens — rather than TAO-denominated amounts.
 `lab/calibration.py` loads a metagraph snapshot JSON (per-neuron stake
 and incentive, exportable from any Subtensor RPC or explorer) and
 derives miner count and stake concentration (lognormal sigma) for the
-simulation. A labeled synthetic snapshot generator supports pipeline
-testing without chain access. Live read-only calibration against real
-subnets is the next milestone; no step requires TAO or transactions.
+simulation. When a snapshot carries `validator_permit` flags (real
+metagraphs do), sigma and validator count come from permit holders —
+the stake that actually sets weights — not from all staked neurons.
+A labeled synthetic snapshot generator supports pipeline testing
+without chain access.
+
+`lab/fetch_metagraph.py` implements the live read-only fetch:
+`NeuronInfoRuntimeApi.get_neurons_lite` over a public websocket
+endpoint, writing snapshots with source, timestamp, and block height
+(`synthetic: false`). No wallet, keys, or transactions are involved.
+The fetch could not execute in the sandbox where it was prepared
+(egress policy blocks websocket/POST; the Taostats API requires a
+key) — the attempt is recorded in `examples-live/FETCH_STATUS.md`,
+and the full post-processing pipeline is verified offline on
+runtime-shaped synthetic fixtures in `examples-live-offline/`
+(clearly labeled, never presented as chain data). Running the fetch
+is a single command in any environment with websocket egress.
 
 ## Prototype results (bundled example run)
 
@@ -119,6 +133,7 @@ lab/scenarios.py    honest baseline + four attacks (seeded, reproducible)
 lab/metrics.py      leakage, retention, split-half, shrinkage, cost, reversal
 lab/engine.py       multi-seed aggregation + collusion stake sweep
 lab/calibration.py  metagraph snapshot -> simulation parameters
+lab/fetch_metagraph.py  read-only live metagraph fetch (public RPC)
 lab/report.py       charts (matplotlib) + markdown report
 lab/cli.py          `run` one scenario / `report` full suite
 ```
@@ -130,7 +145,15 @@ records every aggregate behind the report.
 ## Roadmap to final submission (2027-01-19)
 
 1. Live read-only metagraph calibration for 2–3 public subnets;
-   per-subnet robustness reports.
+   per-subnet robustness reports. **Status: done (2026-12-18).**
+   Real snapshots for netuid 1/8/19 (blocks 9749956–9749976, 256
+   neurons each) in `examples-live/`, with per-subnet reports
+   (40 seeds). The runtime API the fetcher originally targeted was
+   removed in current Subtensor; the fetcher now reads
+   SubtensorModule storage directly. Real-data findings: weight
+   copying leaks 10.9–11.7% (above the synthetic 8.4%), collusion
+   1.7–2.2%, Sybil ~5%, spam ~9.4% (diluted from synthetic 21.6%).
+   Details in `examples-live/FETCH_STATUS.md`.
 2. Multi-tempo bond dynamics: attacks that build bonds slowly
    (sleeper validators) and delayed-detection analysis.
 3. Mechanism search: joint sweep of clip kappa and registration burn;

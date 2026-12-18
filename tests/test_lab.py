@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from lab import calibration, engine, metrics
+from lab import calibration, engine, fetch_metagraph, metrics
 from lab.model import SubnetParams, consensus_incentive, honest_weights, make_subnet
 from lab.scenarios import build_scenario
 
@@ -59,6 +59,41 @@ def test_calibration_roundtrip():
     assert params.stake_sigma > 0
 
 
+def test_fetch_parse_offline():
+    # Fixture shaped like decoded NeuronInfoLite runtime-call output:
+    # integer rao stakes, u16-normalized incentive/dividends, permits.
+    raw = [
+        {"uid": i, "stake": int((i + 1) * 2_500_000_000),
+         "incentive": 65535 // (i + 2), "dividends": 1000 * i,
+         "validator_permit": i < 8, "active": True}
+        for i in range(32)
+    ]
+    snap = fetch_metagraph.neurons_to_snapshot(
+        raw, netuid=1, source="offline fixture", synthetic=True)
+    assert snap["synthetic"] is True
+    assert snap["netuid"] == 1
+    assert len(snap["neurons"]) == 32
+    # rao -> whole units, u16 -> 0..1
+    assert abs(snap["neurons"][0]["stake"] - 2.5) < 1e-9
+    assert 0.49 < snap["neurons"][0]["incentive"] < 0.51
+    assert snap["neurons"][0]["validator_permit"] is True
+    assert snap["neurons"][20]["validator_permit"] is False
+    # Permit-aware calibration: 8 validators, 24 miners, sigma from
+    # validator stakes only.
+    params = calibration.params_from_snapshot(snap)
+    assert params.n_validators == 8
+    assert params.n_miners == 24
+    assert params.stake_sigma > 0
+    stats = calibration.snapshot_stats(snap)
+    assert stats["n_neurons"] == 32
+    assert stats["n_validators"] == 8
+    assert 0.0 <= stats["stake_top10_share"] <= 1.0
+    # Float pass-through: already-converted values stay unchanged.
+    n = fetch_metagraph.normalize_neuron(
+        {"uid": 3, "stake": 12.5, "incentive": 0.25})
+    assert n["stake"] == 12.5 and n["incentive"] == 0.25
+
+
 if __name__ == "__main__":
     test_incentive_sums_to_emission()
     test_collusion_leaks_more_than_honest()
@@ -66,4 +101,5 @@ if __name__ == "__main__":
     test_split_half_stability_in_range()
     test_shrinkage_discounts_disagreement()
     test_calibration_roundtrip()
+    test_fetch_parse_offline()
     print("all smoke tests passed")

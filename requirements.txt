@@ -1,2 +1,4 @@
 numpy>=1.24
 matplotlib>=3.6
+# optional, only for lab.fetch_metagraph live reads:
+# substrate-interface

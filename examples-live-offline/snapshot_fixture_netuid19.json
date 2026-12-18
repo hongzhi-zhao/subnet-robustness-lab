@@ -1,0 +1,1545 @@
+{
+  "netuid": 19,
+  "synthetic": true,
+  "source": "offline fixture (runtime-shaped synthetic raw neurons)",
+  "fetched_at": "2026-12-18T09:48:43.869056+00:00",
+  "neurons": [
+    {
+      "uid": 0,
+      "stake": 297.52559445,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0004119935912108034
+    },
+    {
+      "uid": 1,
+      "stake": 452559.323042646,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.6374761577782864
+    },
+    {
+      "uid": 2,
+      "stake": 289.506408805,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0004119935912108034
+    },
+    {
+      "uid": 3,
+      "stake": 1557.093192852,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0021972991531242847
+    },
+    {
+      "uid": 4,
+      "stake": 4493.850501962,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.006332494087129015
+    },
+    {
+      "uid": 5,
+      "stake": 5846.527472218,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.008239871824216068
+    },
+    {
+      "uid": 6,
+      "stake": 27153.60935848,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.03825436789501793
+    },
+    {
+      "uid": 7,
+      "stake": 1722.565750783,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.002426184481574731
+    },
+    {
+      "uid": 8,
+      "stake": 22364.453706054,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.03150988021667811
+    },
+    {
+      "uid": 9,
+      "stake": 59.243525885,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 7.629510948348211e-05
+    },
+    {
+      "uid": 10,
+      "stake": 4055.163598871,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.005706874189364461
+    },
+    {
+      "uid": 11,
+      "stake": 2387.546871236,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.003356984817273213
+    },
+    {
+      "uid": 12,
+      "stake": 294.015633445,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0004119935912108034
+    },
+    {
+      "uid": 13,
+      "stake": 1197.13466857,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0016937514305333029
+    },
+    {
+      "uid": 14,
+      "stake": 62.285557244,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 9.155413138017853e-05
+    },
+    {
+      "uid": 15,
+      "stake": 288.165512485,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0004119935912108034
+    },
+    {
+      "uid": 16,
+      "stake": 3321.474642724,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.004684519722285801
+    },
+    {
+      "uid": 17,
+      "stake": 382.378747879,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0005340657663843748
+    },
+    {
+      "uid": 18,
+      "stake": 165.064296512,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.00022888532845044633
+    },
+    {
+      "uid": 19,
+      "stake": 52.086040643,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 7.629510948348211e-05
+    },
+    {
+      "uid": 20,
+      "stake": 21759.676846303,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.03065537499046311
+    },
+    {
+      "uid": 21,
+      "stake": 23759.80785081,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.03346303501945525
+    },
+    {
+      "uid": 22,
+      "stake": 2312.048323181,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.003250171663996338
+    },
+    {
+      "uid": 23,
+      "stake": 1996.152102582,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0028076600289921416
+    },
+    {
+      "uid": 24,
+      "stake": 4.303691511,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 25,
+      "stake": 29464.793545794,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.041504539559014265
+    },
+    {
+      "uid": 26,
+      "stake": 59456.087121282,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.08375677119096665
+    },
+    {
+      "uid": 27,
+      "stake": 13920.828777659,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.0196078431372549
+    },
+    {
+      "uid": 28,
+      "stake": 24370.143438292,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.03433279926756695
+    },
+    {
+      "uid": 29,
+      "stake": 20.306632121,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 3.0518043793392844e-05
+    },
+    {
+      "uid": 30,
+      "stake": 4246.429520816,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 0.005981536583504998
+    },
+    {
+      "uid": 31,
+      "stake": 59.172200452,
+      "incentive": 0.0,
+      "validator_permit": true,
+      "active": true,
+      "dividends": 7.629510948348211e-05
+    },
+    {
+      "uid": 32,
+      "stake": 0.0,
+      "incentive": 0.0009918364232852674,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 33,
+      "stake": 0.0,
+      "incentive": 0.012695506218051423,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 34,
+      "stake": 7.345867018,
+      "incentive": 0.0032043945983062485,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 35,
+      "stake": 0.0,
+      "incentive": 0.0017547875181200886,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 36,
+      "stake": 0.0,
+      "incentive": 0.004242008087281605,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 37,
+      "stake": 0.0,
+      "incentive": 0.0038910505836575876,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 38,
+      "stake": 0.0,
+      "incentive": 0.0002136263065537499,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 39,
+      "stake": 0.0,
+      "incentive": 0.009185931181811246,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 40,
+      "stake": 0.0,
+      "incentive": 0.0060120546272983905,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 41,
+      "stake": 0.0,
+      "incentive": 0.005615320057984283,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 42,
+      "stake": 0.0,
+      "incentive": 0.008545052262149997,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 43,
+      "stake": 0.0,
+      "incentive": 0.003646906233310445,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 44,
+      "stake": 0.0,
+      "incentive": 0.00038147554741741054,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 45,
+      "stake": 15.376166019,
+      "incentive": 0.008712901503013657,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 46,
+      "stake": 0.0,
+      "incentive": 0.004760814831769284,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 47,
+      "stake": 0.828822065,
+      "incentive": 0.006637674525062943,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 48,
+      "stake": 0.0,
+      "incentive": 0.013656824597543298,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 49,
+      "stake": 15.494896927,
+      "incentive": 0.007064927138170443,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 50,
+      "stake": 0.0,
+      "incentive": 0.004028381780727856,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 51,
+      "stake": 0.0,
+      "incentive": 0.003250171663996338,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 52,
+      "stake": 0.0,
+      "incentive": 0.018524452582589456,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 53,
+      "stake": 11.69113515,
+      "incentive": 0.0021515220874341956,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 54,
+      "stake": 7.600020087,
+      "incentive": 0.003448538948653391,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 55,
+      "stake": 0.0,
+      "incentive": 0.004043640802624552,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 56,
+      "stake": 0.0,
+      "incentive": 0.004913405050736248,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 57,
+      "stake": 0.0,
+      "incentive": 0.005935759517814908,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 58,
+      "stake": 0.0,
+      "incentive": 0.0028992141603723202,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 59,
+      "stake": 0.0,
+      "incentive": 0.004531929503318838,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 60,
+      "stake": 0.0,
+      "incentive": 0.0042725261310749985,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 61,
+      "stake": 0.0,
+      "incentive": 0.0005493247882810712,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 62,
+      "stake": 0.0,
+      "incentive": 0.015487907225146869,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 63,
+      "stake": 0.0,
+      "incentive": 0.002990768291752499,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 64,
+      "stake": 0.0,
+      "incentive": 0.003143358510719463,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 65,
+      "stake": 0.0,
+      "incentive": 0.020004577706569007,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 66,
+      "stake": 0.0,
+      "incentive": 0.003616388189517052,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 67,
+      "stake": 0.0,
+      "incentive": 0.01062027924010071,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 68,
+      "stake": 0.0,
+      "incentive": 0.0036774242771038376,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 69,
+      "stake": 2.889277165,
+      "incentive": 0.010757610437170977,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 70,
+      "stake": 0.0,
+      "incentive": 0.006897077897306782,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 71,
+      "stake": 0.0,
+      "incentive": 0.005218585488670176,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 72,
+      "stake": 0.0,
+      "incentive": 0.011551079575799192,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 73,
+      "stake": 27.134568736,
+      "incentive": 0.0021362630655374993,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 74,
+      "stake": 0.0,
+      "incentive": 0.006317235065232319,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 75,
+      "stake": 0.0,
+      "incentive": 0.018158236057068743,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 76,
+      "stake": 0.0,
+      "incentive": 0.00044251163500419623,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 77,
+      "stake": 0.0,
+      "incentive": 0.0035248340581368735,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 78,
+      "stake": 0.0,
+      "incentive": 0.006546120393682765,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 79,
+      "stake": 0.0,
+      "incentive": 0.004333562218661784,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 80,
+      "stake": 0.0,
+      "incentive": 0.002456702525368124,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 81,
+      "stake": 0.0,
+      "incentive": 0.011978332188906692,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 82,
+      "stake": 0.0,
+      "incentive": 0.005310139620050355,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 83,
+      "stake": 8.848455456,
+      "incentive": 0.0017242694743266956,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 84,
+      "stake": 0.0,
+      "incentive": 0.001770046540016785,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 85,
+      "stake": 0.0,
+      "incentive": 0.014648661020828565,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 86,
+      "stake": 0.0,
+      "incentive": 0.012527656977187763,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 87,
+      "stake": 0.0,
+      "incentive": 0.00750743877317464,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 88,
+      "stake": 0.0,
+      "incentive": 0.008834973678187228,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 89,
+      "stake": 0.0,
+      "incentive": 0.003982604715037766,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 90,
+      "stake": 0.0,
+      "incentive": 0.00788891432059205,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 91,
+      "stake": 0.0,
+      "incentive": 0.01667811093308919,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 92,
+      "stake": 0.0,
+      "incentive": 0.007003891050583658,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 93,
+      "stake": 16.351454159,
+      "incentive": 0.009781033035782406,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 94,
+      "stake": 0.0,
+      "incentive": 0.003906309605554284,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 95,
+      "stake": 0.0,
+      "incentive": 0.004257267109178301,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 96,
+      "stake": 0.0,
+      "incentive": 0.003860532539864195,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 97,
+      "stake": 0.0,
+      "incentive": 0.005767910276951248,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 98,
+      "stake": 0.0,
+      "incentive": 0.0030975814450293735,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 99,
+      "stake": 0.0,
+      "incentive": 0.01185626001373312,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 100,
+      "stake": 0.0,
+      "incentive": 0.007904173342488746,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 101,
+      "stake": 0.0,
+      "incentive": 0.009445334554055084,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 102,
+      "stake": 0.0,
+      "incentive": 0.0019073777370870527,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 103,
+      "stake": 10.488248035,
+      "incentive": 0.011276417181658656,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 104,
+      "stake": 0.0,
+      "incentive": 0.01062027924010071,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 105,
+      "stake": 0.0,
+      "incentive": 0.004364080262455177,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 106,
+      "stake": 11.455120325,
+      "incentive": 0.006805523765926604,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 107,
+      "stake": 71.568072435,
+      "incentive": 0.0013885709925993744,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 108,
+      "stake": 0.0,
+      "incentive": 0.012039368276493477,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 109,
+      "stake": 0.0,
+      "incentive": 0.002990768291752499,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 110,
+      "stake": 0.0,
+      "incentive": 0.010315098802166781,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 111,
+      "stake": 0.0,
+      "incentive": 0.004425116350041962,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 112,
+      "stake": 0.0,
+      "incentive": 0.00843823910887312,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 113,
+      "stake": 0.0,
+      "incentive": 0.008331425955596246,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 114,
+      "stake": 13.43034589,
+      "incentive": 0.004119935912108034,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 115,
+      "stake": 47.038677907,
+      "incentive": 0.01351949340047303,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 116,
+      "stake": 0.0,
+      "incentive": 0.0032806897077897307,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 117,
+      "stake": 0.0,
+      "incentive": 0.004043640802624552,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 118,
+      "stake": 0.0,
+      "incentive": 0.003646906233310445,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 119,
+      "stake": 0.0,
+      "incentive": 0.004715037766079194,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 120,
+      "stake": 0.0,
+      "incentive": 0.006164644846265354,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 121,
+      "stake": 0.0,
+      "incentive": 0.01612878614480812,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 122,
+      "stake": 0.0,
+      "incentive": 0.0005951018539711605,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 123,
+      "stake": 0.0,
+      "incentive": 0.010986495765621425,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 124,
+      "stake": 0.0,
+      "incentive": 0.011184863050278477,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 125,
+      "stake": 0.0,
+      "incentive": 0.0025177386129549098,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 126,
+      "stake": 0.0,
+      "incentive": 0.005645838101777676,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 127,
+      "stake": 0.0,
+      "incentive": 0.012298771648737316,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 128,
+      "stake": 26.503839041,
+      "incentive": 0.0012970168612191958,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 129,
+      "stake": 0.0,
+      "incentive": 0.00038147554741741054,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 130,
+      "stake": 0.0,
+      "incentive": 0.004715037766079194,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 131,
+      "stake": 0.0,
+      "incentive": 0.005828946364538033,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 132,
+      "stake": 0.0,
+      "incentive": 0.004699778744182498,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 133,
+      "stake": 0.0,
+      "incentive": 0.004455634393835355,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 134,
+      "stake": 0.0,
+      "incentive": 0.0019836728465705347,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 135,
+      "stake": 0.0,
+      "incentive": 0.007141222247653925,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 136,
+      "stake": 0.0,
+      "incentive": 0.005737392233157855,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 137,
+      "stake": 0.0,
+      "incentive": 0.002059967956054017,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 138,
+      "stake": 0.0,
+      "incentive": 0.0038300144960708017,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 139,
+      "stake": 0.0,
+      "incentive": 0.004715037766079194,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 140,
+      "stake": 0.0,
+      "incentive": 0.0049897001602197295,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 141,
+      "stake": 0.0,
+      "incentive": 0.002166781109330892,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 142,
+      "stake": 16.645065903,
+      "incentive": 0.005188067444876783,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 143,
+      "stake": 0.0,
+      "incentive": 0.0032654306858930344,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 144,
+      "stake": 0.0,
+      "incentive": 0.0007324330510414282,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 145,
+      "stake": 20.628722097,
+      "incentive": 0.003356984817273213,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 146,
+      "stake": 2.899676061,
+      "incentive": 0.0015869382772564279,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 147,
+      "stake": 0.0,
+      "incentive": 0.007690547035934997,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 148,
+      "stake": 0.0,
+      "incentive": 0.007965209430075532,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 149,
+      "stake": 0.0,
+      "incentive": 0.0052491035324635695,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 150,
+      "stake": 0.0,
+      "incentive": 0.009704737926298924,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 151,
+      "stake": 10.1371716,
+      "incentive": 0.0030670634012359807,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 152,
+      "stake": 0.0,
+      "incentive": 0.006607156481269551,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 153,
+      "stake": 11.285417627,
+      "incentive": 0.0005951018539711605,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 154,
+      "stake": 0.0,
+      "incentive": 0.017517357137407492,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 155,
+      "stake": 0.0,
+      "incentive": 0.005386434729533837,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 156,
+      "stake": 0.0,
+      "incentive": 0.0009918364232852674,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 157,
+      "stake": 0.0,
+      "incentive": 0.0061341268024719614,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 158,
+      "stake": 0.0,
+      "incentive": 0.003997863736934462,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 159,
+      "stake": 0.0,
+      "incentive": 0.01326009002822919,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 160,
+      "stake": 0.0,
+      "incentive": 0.005279621576256962,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 161,
+      "stake": 14.659119064,
+      "incentive": 0.004928664072632944,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 162,
+      "stake": 0.0,
+      "incentive": 0.001007095445181964,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 163,
+      "stake": 0.0,
+      "incentive": 0.004638742656595712,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 164,
+      "stake": 0.0,
+      "incentive": 0.005676356145571069,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 165,
+      "stake": 0.0,
+      "incentive": 0.019226367589837492,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 166,
+      "stake": 0.0,
+      "incentive": 0.0020752269779507134,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 167,
+      "stake": 0.0,
+      "incentive": 0.009094377050431068,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 168,
+      "stake": 0.0,
+      "incentive": 0.014145113298237583,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 169,
+      "stake": 0.0,
+      "incentive": 0.005294880598153659,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 170,
+      "stake": 0.0,
+      "incentive": 0.002639810788128481,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 171,
+      "stake": 0.0,
+      "incentive": 0.008346684977492943,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 172,
+      "stake": 0.0,
+      "incentive": 0.003356984817273213,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 173,
+      "stake": 0.0,
+      "incentive": 0.0006561379415579462,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 174,
+      "stake": 0.0,
+      "incentive": 0.002273594262607767,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 175,
+      "stake": 0.0,
+      "incentive": 0.01582360570687419,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 176,
+      "stake": 0.0,
+      "incentive": 0.0038452735179674985,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 177,
+      "stake": 0.0,
+      "incentive": 0.0010986495765621424,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 178,
+      "stake": 0.0,
+      "incentive": 0.004043640802624552,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 179,
+      "stake": 0.0,
+      "incentive": 0.003189135576409552,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 180,
+      "stake": 0.0,
+      "incentive": 0.000686655985351339,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 181,
+      "stake": 0.0,
+      "incentive": 0.014648661020828565,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 182,
+      "stake": 0.0,
+      "incentive": 0.008377203021286335,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 183,
+      "stake": 0.0,
+      "incentive": 0.010238803692683299,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 184,
+      "stake": 0.0,
+      "incentive": 0.008896009765774014,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 185,
+      "stake": 0.0,
+      "incentive": 0.0026245517662317848,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 186,
+      "stake": 0.0,
+      "incentive": 0.002990768291752499,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 187,
+      "stake": 0.0,
+      "incentive": 0.012146181429770352,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 188,
+      "stake": 0.0,
+      "incentive": 0.00473029678797589,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 189,
+      "stake": 0.0,
+      "incentive": 0.012771801327534905,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 190,
+      "stake": 0.0,
+      "incentive": 0.006591897459372854,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    },
+    {
+      "uid": 191,
+      "stake": 0.0,
+      "incentive": 0.0032349126420996416,
+      "validator_permit": false,
+      "active": true,
+      "dividends": 0.0
+    }
+  ],
+  "note": "Offline fixture through the live-fetch parsing path. Not real chain data."
+}
