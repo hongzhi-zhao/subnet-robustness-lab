@@ -378,14 +378,23 @@ def report_section(results: dict) -> str:
     n_cal = len(first["cal_seeds"])
     n_attack = first["n_tempos"] - first["sleep_until"]
     lines = [
-        "## 4. Closing the sparse-regime gap: multi-tempo evidence accumulation",
+        "## 4. Sparse regime over tempos: multi-tempo evidence "
+        "accumulation (not single-snapshot detection)",
         "",
         "Section 2 measured single-snapshot fingerprinting under "
         "top-16 sparsity, where noisy copies are the operating "
         "limit; Section 3 measured multi-tempo sleeper detection "
         "only on dense weights. This section measures the "
         "compensating control directly, under the same top-16 "
-        "sparsity: the Section 3 sleeper (median-stake validator, "
+        "sparsity. Two boundaries before the numbers: top-16 is "
+        "a stress test chosen to expose the coordinate limit, "
+        "not a recommended configuration; and every rate in "
+        "this section is a within-horizon rate over repeated "
+        "tempos — it does not revise Section 2's single-snapshot "
+        "rates, and a cell that stays undetected is reported as "
+        "unclosed (not flagged by the end of the 20-tempo "
+        "attack horizon), with the horizon as its denominator. "
+        "The Section 3 sleeper (median-stake validator, "
         f"honest for {first['sleep_until']} tempos, then copying "
         "the leader's sparse row, support included, with disguise "
         "noise on the support) is scored every tempo with the "
@@ -523,7 +532,10 @@ def report_section(results: dict) -> str:
         "sigma 0.5: at that disguise level the sleeper's scores "
         "are not persistently elevated enough for a 5-tempo sum "
         "to separate, so neither repetition nor accumulation "
-        "closes the single-snapshot deficit there. "
+        "closes the single-snapshot deficit there — the sparse "
+        "regime is narrowed by repetition, not solved, and this "
+        "cell is the standing counterexample to any stronger "
+        "claim. "
         if no_rescue else "")
     if med_diffs:
         med_txt = (", ".join(f"{v:+.0f} tempos on {l}"

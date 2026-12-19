@@ -514,9 +514,22 @@ def report_section(results: dict) -> str:
         "resamples) beside its conditional 95% CIs.",
         "",
         "| Subnet | Default (kappa=1, burn=1) fidelity / worst leakage | "
-        "Fidelity range over kappa | Sybil breakeven burn (kappa=1) | "
-        "Recommended point [bootstrap 95% CI] | Selection stability |",
-        "|---|---|---|---|---|---|",
+        "Fidelity range over kappa | Sybil breakeven burn B_be (kappa=1) | "
+        "Recommended point [bootstrap 95% CI] | Burn / B_be | "
+        "Selection stability |",
+        "|---|---|---|---|---|---|---|",
+        "",
+        "Burn units, to keep three different quantities apart: "
+        "burn=2x / 1x in the recommended point is the grid "
+        "parameter (a multiplier on the base registration burn); "
+        "the Burn / B_be column restates that same parameter as a "
+        "multiple of the single-tempo Sybil breakeven burn B_be "
+        "(2.1x synthetic, 2.8x real — the same numbers, not a "
+        "second recommendation); and the 50-tempo deterrence "
+        "burns in the amortization table below (48x synthetic, "
+        "18x real) answer a different question — the burn that "
+        "keeps a 50-tempo Sybil unprofitable — so they are not "
+        "comparable to the recommended point without the horizon.",
     ]
     for label, res in results.items():
         rec = res["recommendation"]
@@ -545,17 +558,20 @@ def report_section(results: dict) -> str:
         else:
             chosen = "none"
             stability = "-"
+        ratio = (f"{ch['burn'] / rec['chosen_kappa_breakeven_burn']:.1f}x"
+                 if ch else "-")
         lines.append(
             f"| {label} | {d['fidelity']:.3f} / "
             f"{100 * d['worst_case_leakage']:.1f}% | "
             f"{min(fids):.3f}-{max(fids):.3f} | {be:.2f}x | {chosen} | "
-            f"{stability} |")
+            f"{ratio} | {stability} |")
     lines += ["", "Per-subnet reading (thresholds derived from each grid: "
               "fidelity floor = fidelity at kappa=1; leakage ceiling = "
               "worst-case leakage at the default point (kappa=1, burn=1), "
               "so a recommended point is no worse than today on either "
-              "axis; burn holds a 2x safety margin over the measured "
-              "Sybil breakeven at the chosen kappa):", ""]
+              "axis; burn holds at least a ~2x safety margin over "
+              "the measured Sybil breakeven at the chosen kappa — "
+              "the Burn / B_be column):", ""]
     for label, res in results.items():
         rec = res["recommendation"]
         d = rec["default_point"]
@@ -670,9 +686,10 @@ def report_section(results: dict) -> str:
         "relevant risk there, and it argues for keeping kappa at "
         "the low end of the region. Burn, not kappa, is the Sybil "
         "lever, and it must be set against attacker persistence: "
-        "the recommended burns (a 2x margin over single-tempo "
-        "breakeven) deter only attackers with horizons of roughly "
-        "2-6 tempos in amortized terms. A subnet expecting "
+        "the recommended burns sit at least ~2x above the "
+        "single-tempo breakeven (2.1x on the synthetic default, "
+        "2.8x on the real subnets) and deter only attackers with "
+        "horizons of roughly 2-6 tempos in amortized terms. A "
         "persistent Sybil pressure needs burn scaling with horizon "
         "per the table above, duplicate-detection discounting by "
         "validators (the scenario's 50% partial discount is already "

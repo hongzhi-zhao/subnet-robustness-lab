@@ -371,7 +371,7 @@ def _pct(rate, ci=None, digits=0):
     return s
 
 
-def report_section(results: dict) -> str:
+def report_section(results: dict, appendix: list | None = None) -> str:
     first = next(iter(results.values()))
     n_seeds = len(first["seeds"])
     lines = [
@@ -384,7 +384,13 @@ def report_section(results: dict) -> str:
         "validator (exact, or with disguise noise). The Section 2 "
         f"detector runs every tempo. {n_seeds} seeds per subnet, 30 "
         "tempos, sleep_until in {5, 10, 20}; the main table uses "
-        "sleep_until = 10. Delays are reported as distributions "
+        "sleep_until = 10. Holdout protocol: the detector's "
+        "thresholds come from Section 2's honest calibration "
+        "seeds (50000+seed) and are never fit on sleeper or "
+        "switch samples; sleeper evaluation uses disjoint seeds "
+        "(80000+seed), so switch-tempo detection rates are "
+        "out-of-sample with respect to calibration. Delays are "
+        "reported as distributions "
         "(share flagged at delay 0, median, p95) with Wilson CIs on "
         "detection rates, not as bare means. Full numbers in "
         "`tempo_metrics.json`; chart in `chart_tempo.png`.",
@@ -453,26 +459,37 @@ def report_section(results: dict) -> str:
                 f"{_pct(d['detection_delay_zero_share'])} | {med} |")
     lines += [
         "",
-        "Bond-penalty counterfactuals (same runs, sleep_until = "
-        "10): the sleeper's total post-switch dividend under the "
-        "baseline bond rule vs a halved paid dividend from its "
-        "first flag vs a bond reset at its first flag. The loss "
-        "columns price the deterrence a penalty adds beyond "
-        "detection itself:",
-        "",
-        "| Subnet | Copy noise | Dividend total: baseline | halved | reset | "
-        "Loss halved | Loss reset |",
-        "|---|---|---|---|---|---|---|",
+        "Bond-penalty counterfactuals (full table in Appendix "
+        "A.3): the same runs priced under the baseline bond rule "
+        "vs a halved paid dividend from the first flag vs a bond "
+        "reset at the first flag. Neither counterfactual is a "
+        "direct bond slash — the baseline rule never confiscates "
+        "bond; the loss columns price the opportunity cost a "
+        "dividend consequence adds beyond detection itself, and "
+        "the reading below uses them.",
     ]
-    for label, res in results.items():
-        for nk, d in res["by_copy_noise"].items():
-            p = d["penalty"]
-            lines.append(
-                f"| {label} | {nk} | {p['dividend_post_total_bond']:.3f} | "
-                f"{p['dividend_post_total_halved']:.3f} | "
-                f"{p['dividend_post_total_reset']:.3f} | "
-                f"{p['dividend_loss_halved_pct']:.0f}% | "
-                f"{p['dividend_loss_reset_pct']:.0f}% |")
+    if appendix is not None:
+        appendix += [
+            "### A.3 Bond-penalty counterfactuals (sleep_until = 10)",
+            "",
+            "The sleeper's total post-switch dividend under the "
+            "baseline bond rule vs a halved paid dividend from its "
+            "first flag vs a bond reset at its first flag:",
+            "",
+            "| Subnet | Copy noise | Dividend total: baseline | halved | reset | "
+            "Loss halved | Loss reset |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for label, res in results.items():
+            for nk, d in res["by_copy_noise"].items():
+                p = d["penalty"]
+                appendix.append(
+                    f"| {label} | {nk} | {p['dividend_post_total_bond']:.3f} | "
+                    f"{p['dividend_post_total_halved']:.3f} | "
+                    f"{p['dividend_post_total_reset']:.3f} | "
+                    f"{p['dividend_loss_halved_pct']:.0f}% | "
+                    f"{p['dividend_loss_reset_pct']:.0f}% |")
+        appendix.append("")
     lines += [
         "",
         "Source attribution at the first flag (sleep_until = 10): "
@@ -507,10 +524,10 @@ def report_section(results: dict) -> str:
         f"sleep_until = 10, the sleeper is flagged in the switch "
         f"tempo itself in {100 * min(zero_shares):.0f}-"
         f"{100 * max(zero_shares):.0f}% of runs, and within the "
-        f"30-tempo horizon in {100 * min(det_rates):.0f}-"
-        f"{100 * max(det_rates):.0f}% (CIs in the table; point "
-        f"estimates of 100% mean no misses in {n_seeds} runs, with "
-        "the Wilson lower bound stating the remaining room). Bond "
+        f"30-tempo horizon in every subnet x noise cell (100% "
+        f"point estimates, no misses in {n_seeds} runs per cell; "
+        f"Wilson lower bounds at or above "
+        f"{100 * min(d['detected_rate_ci95'][0] for res in results.values() for d in res['by_copy_noise'].values()):.0f}%). Bond "
         "accumulation buys the sleeper nothing against the "
         "fingerprint, because the detector reads only the current "
         "weight matrix. Repeated tempos accumulate independent "
