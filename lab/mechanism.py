@@ -535,8 +535,13 @@ def report_section(results: dict) -> str:
                       f"{100 * ch['worst_case_leakage']:.1f}% "
                       f"[{100 * wci[0]:.1f}, {100 * wci[1]:.1f}])")
             stab = boot.get("selection_stability", {})
-            kf = stab.get("kappa_frequency", {}).get(ch["kappa"], 0.0)
+            kfreq = stab.get("kappa_frequency", {})
+            kf = kfreq.get(ch["kappa"], 0.0)
             stability = f"kappa={ch['kappa']} wins {100 * kf:.0f}% of resamples"
+            ranked = sorted(kfreq.items(), key=lambda kv: -kv[1])
+            if len(ranked) > 1 and ranked[1][1] >= 0.05:
+                stability += (f" (runner-up kappa={ranked[1][0]}, "
+                              f"{100 * ranked[1][1]:.0f}%)")
         else:
             chosen = "none"
             stability = "-"

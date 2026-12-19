@@ -1083,6 +1083,23 @@ def report_section(results: dict, transfer: dict | None = None) -> str:
                     f"FPR {_pct(c['honest_fpr_per_validator'], c['honest_fpr_per_validator_ci95'], 2)} / "
                     f"TPR {_pct(c['detection_rate'], c['detection_rate_ci95'], 0)}")
             lines.append(f"| {a} | " + " | ".join(cells) + " |")
+        off_diag = [transfer["matrix"][a][b]
+                    for a in transfer["labels"] for b in transfer["labels"]
+                    if a != b]
+        if off_diag:
+            f_lo = min(c["honest_fpr_per_validator"] for c in off_diag)
+            f_hi = max(c["honest_fpr_per_validator"] for c in off_diag)
+            t_lo = min(c["detection_rate"] for c in off_diag)
+            lines += [
+                "",
+                f"Reading: thresholds calibrated on one real subnet "
+                f"transfer to the others with off-diagonal FPR "
+                f"{100 * f_lo:.2f}-{100 * f_hi:.2f}% and sigma="
+                f"{transfer['sigma']:g} TPR at or above "
+                f"{100 * t_lo:.0f}%, so per-subnet recalibration is a "
+                f"refinement rather than a prerequisite at this "
+                f"operating point; the spread across cells is the "
+                f"remaining subnet-specific threshold uncertainty."]
     # Dynamic reading from the computed numbers.
     det0 = [res["detection_by_sigma"]["0"]["detection_rate"]
             for res in results.values()]
