@@ -79,9 +79,32 @@ def test_evaluate_subnet_small_run():
     assert res["pareto_frontier"]
 
 
+def test_cost_formula_numeric():
+    # cost(k, burn) = k * unit_cost * burn, in pool shares.
+    assert abs(mechanism.attack_cost(8, 2.0) - 8 * 0.02 * 2.0) < 1e-12
+    assert abs(mechanism.attack_cost(32, 0.25) - 0.16) < 1e-12
+    # breakeven_burn(k) = gross / (k * unit_cost): a split grossing
+    # 0.12 at k=8 breaks even at burn 0.75, and at that burn the
+    # net benefit is exactly zero and tempos_to_recoup is 1.
+    ev = _fake_evaluation()
+    be = mechanism.breakeven_burn(ev["sybil_leakage"]["1"])
+    br = mechanism.best_response(ev["sybil_leakage"]["1"], burn=be)
+    assert br["k_star"] == 0 or abs(br["net_benefit"]) < 1e-12
+    # At burn 0.5 the k=8 split nets 0.12 - 0.08 = 0.04 and recoups
+    # its cost in 0.08/0.12 = 2/3 of a tempo.
+    br = mechanism.best_response(ev["sybil_leakage"]["1"], burn=0.5)
+    assert br["k_star"] == 8
+    assert abs(br["cost"] - mechanism.attack_cost(8, 0.5)) < 1e-12
+    assert abs(br["net_benefit"] - 0.04) < 1e-12
+    assert abs(br["tempos_to_recoup"] - 2.0 / 3.0) < 1e-9
+    # Deterring horizon H needs burn >= H * breakeven.
+    assert abs(50 * be - 37.5) < 1e-9
+
+
 if __name__ == "__main__":
     test_best_response_abstains_at_high_burn()
     test_breakeven_burn_matches_cost_model()
     test_pareto_frontier_and_recommendation()
     test_evaluate_subnet_small_run()
+    test_cost_formula_numeric()
     print("mechanism tests passed")

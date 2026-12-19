@@ -68,18 +68,22 @@ for stake concentration when permit data is present. Status of the
 live fetch and the offline pipeline verification:
 `examples-live/FETCH_STATUS.md` and `examples-live-offline/`.
 
-Run the final-submission suite (mechanism search + detection pack +
-multi-tempo sleeper analysis on the synthetic default and the real
-netuid 1/8/19 calibrations):
+Reproduce the final-submission suite (mechanism search + detection
+pack + multi-tempo sleeper analysis on the synthetic default and
+the real netuid 1/8/19 calibrations) with pinned versions:
 
 ```bash
-python -m lab.cli final --outdir examples-mechanism
+pip install -r requirements.lock
+python -m lab.cli reproduce
 ```
 
 Outputs land in `examples-mechanism/`: a combined `report.md`,
 `mechanism_metrics.json`, `detection_metrics.json`,
-`tempo_metrics.json`, and four charts (Pareto frontier, kappa x burn
-heatmap, detection rates, sleeper delay).
+`tempo_metrics.json`, and five charts (Pareto frontier, kappa x
+burn heatmap, detection rates, sparse-stress detection rates,
+sleeper delay). Measured runtime 284s (mechanism 19s, detection
+54s, tempo 211s); `python -m lab.cli final --outdir
+examples-mechanism` runs the same suite without the lockfile step.
 
 Run the tests:
 
@@ -162,39 +166,73 @@ observed scores).
 ## Final-submission findings (mechanism search, detection, tempos)
 
 From `examples-mechanism/report.md` (synthetic default + real
-calibrated netuid 1/8/19; 40 seeds per subnet for mechanism and
-detection, 24 seeds x 30 tempos for the sleeper analysis):
+calibrated netuid 1/8/19; 100 seeds per subnet for mechanism and
+detection, 50 seeds x 30 tempos for the sleeper analysis). Every
+rate carries a Wilson 95% CI and every threshold a bootstrap CI;
+a point estimate of 100% means no misses in the stated number of
+runs, with the CI lower bound giving the remaining uncertainty:
 
 - **Kappa cannot stop Sybils; burn can, but only against
   short-lived attackers.** Gross Sybil leakage at k=8 barely moves
-  across kappa (synthetic: 15.0% at kappa=0.5 to 16.3% unclipped;
-  netuid1: 6.2% to 6.2%) because split identities sit under the
-  per-miner clip. Single-tempo breakeven burns at kappa=1 are 0.95x
-  (synthetic) and 0.33–0.38x (real), but burn is one-time while
-  leakage recurs: deterring a 50-tempo attacker needs ~47x
-  (synthetic) or ~17–19x (real) unit cost. Recommended points from
-  each subnet's Pareto frontier (thresholds derived from the grid):
-  synthetic kappa=1, burn=2x; netuid1 kappa=1.5, burn=1x; netuid8
-  and netuid19 kappa=1.25, burn=1x.
-- **Weight copying is fingerprintable.** The detection pack
-  (`lab/detection.py`) uses normalized pairwise log-ratio distances
-  between validator weight vectors with per-subnet calibrated
-  thresholds. Honest false positives measure 0.23–1.17% per
-  validator; detection is 100% for exact copies and disguise noise
-  up to sigma 0.15, 98–100% at sigma 0.3, and at sigma 0.5 still
-  100% on the real subnets (241–245 miners) vs 51% on the synthetic
-  default (64 miners) — miner count sets fingerprint resolution.
-  This catches what split-half agreement cannot: copied weights
-  *raise* agreement while sharing idiosyncratic noise no honest
-  validator could produce independently.
-- **Sleeper validators gain nothing from patience.** In the
-  multi-tempo bond loop (`lab/tempo.py`), a validator that behaves
-  honestly for 10 tempos and then copies the leader is flagged in
-  the first tempo after the switch (mean delay 0.0 tempos at
-  disguise noise <= 0.3 on every subnet; within-horizon detection
-  100%). Its bond dividend is unchanged by the switch — copying
-  keeps consensus agreement high — so bonds alone do not deter
-  free-riding; detection has to do the work.
+  across kappa (synthetic: 15.3% at kappa=0.5 to 16.6% unclipped;
+  real subnets: 5.5–5.8% across the range) because split identities
+  sit under the per-miner clip. Single-tempo breakeven burns at
+  kappa=1 are 0.97x [0.94, 1.00] (synthetic) and 0.36x
+  [0.34, 0.38] (real), but burn is one-time while leakage recurs:
+  deterring a 50-tempo attacker needs 48x [47, 50] (synthetic) or
+  18x [17, 19] (real) unit cost (attack-cost formulas and units
+  are tabulated in the report). Grid-conditional recommended
+  points, with bootstrap selection stability: synthetic kappa=1,
+  burn=2x (fidelity 0.967 [0.963, 0.970], worst leakage 1.3%
+  [0.9, 1.7]; kappa=1 wins 100% of resamples); netuid1 kappa=1.25,
+  burn=1x (0.902 [0.895, 0.909], 2.1% [1.8, 2.3]; wins 61%);
+  netuid8 kappa=1.25, burn=1x (0.898 [0.892, 0.905], 1.9%
+  [1.7, 2.1]; wins 99%); netuid19 kappa=1.25, burn=1x (0.897
+  [0.891, 0.904], 2.1% [1.9, 2.3]; wins 76%). Where stability is
+  well below 100%, read the kappa as one of a near-tied set.
+- **Weight copying is fingerprintable on dense weights, with
+  measured sparse-regime limits.** The detection pack
+  (`lab/detection.py`) uses union pairwise log-ratio distances
+  between validator weight vectors (shared zeros never enter;
+  support mismatch counts as difference), scored by -log10 of the
+  minimum pairwise chi-square p-value against per-subnet
+  calibrated thresholds (thresholds 2.10–2.54, bootstrap CIs in
+  the report; 2-fold cross-fit FPR 0.33–0.58% confirms the
+  thresholds are not overfit). On dense weights: honest false
+  positives 0.17–0.92% per validator; exact-copy and sigma-0.3
+  detection measure 100% [99, 100] on every subnet; at sigma 0.5,
+  55% [52, 58] synthetic vs 93–100% real — miner count sets
+  fingerprint resolution. Source attribution measures 99–100%
+  and precision 93–100% across noise levels. Thresholds transfer
+  across the real subnets: leave-one-subnet-out FPR 0.33–0.73%
+  with sigma-0.3 detection 100% [99, 100] off-diagonal. Under
+  sparse top-k weights the picture changes: exact copies still
+  measure 100% at every sparsity, but sigma-0.3 detection falls
+  to 69–92% at top-32 and 9–18% at top-16 (honest FPR
+  0.13–1.09%) — at ~16–30 union coordinates, top-k selection
+  truncates the honest log-ratio spread toward the disguise
+  scale and single-snapshot fingerprinting runs out of
+  coordinates. That is an operating limit of the statistic, and
+  the multi-tempo accumulation below is the compensating
+  control. This catches what split-half agreement cannot: copied
+  weights *raise* agreement while sharing idiosyncratic noise no
+  honest validator could produce independently.
+- **Sleeper validators gain nothing from patience, and bonds
+  alone do not punish the switch.** In the multi-tempo bond loop
+  (`lab/tempo.py`), a validator that behaves honestly for 10
+  tempos and then copies the leader is flagged in the switch
+  tempo itself in 76–100% of runs (median delay 0, p95 delay 0–1;
+  within-horizon detection 100% [93, 100] at every noise level,
+  sleep durations 5/10/20, and under a mid-run leader switch).
+  Its bond dividend is unchanged by the switch — copying keeps
+  consensus agreement high — so detection has to do the work, and
+  a dividend consequence has to make it bite: halving the paid
+  dividend from the first flag removes 49–50% of the sleeper's
+  post-switch dividend total, a bond reset removes 40–59%.
+  Stake-based source attribution measures 100% [93, 100];
+  temporal (first-mover) attribution reaches 98–100% only at
+  disguise noise >= 0.3 and is near chance (44–66%) for exact
+  copies, where the leader's own weights also move.
 
 ## Roadmap
 
@@ -222,11 +260,12 @@ lab/engine.py       multi-seed runs and the collusion sweep
 lab/calibration.py  metagraph snapshot loading and parameter calibration
 lab/fetch_metagraph.py  read-only live metagraph fetch (public RPC)
 lab/report.py       charts + markdown report
+lab/stats.py        Wilson CIs + seed-cluster bootstrap CIs
 lab/mechanism.py    kappa x burn sweep, Pareto frontier, recommendations
 lab/detection.py    weight-copying fingerprinting + calibrated thresholds
 lab/tempo.py        multi-tempo EMA bonds + sleeper detection delay
 lab/final.py        final suite orchestration (examples-mechanism/)
-lab/cli.py          command-line interface (run / report / final)
+lab/cli.py          command-line interface (run / report / final / reproduce)
 run_demo.py         one-command full run
 tests/              smoke + mechanism/detection/tempo tests
 examples/           generated report, metrics, charts

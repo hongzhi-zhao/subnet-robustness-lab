@@ -40,7 +40,7 @@ import os
 
 import numpy as np
 
-from . import metrics
+from . import metrics, stats
 from .model import SubnetParams, consensus_incentive, honest_weights
 from .scenarios import build_scenario
 
@@ -49,12 +49,35 @@ BURNS = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
 SYBIL_KS = (2, 4, 8, 16, 32)
 UNIT_COST = 0.02  # matches metrics.cost_sensitivity default
 
+# Attack-cost accounting, stated once and used everywhere below.
+# Leakage and costs are shares of one normalized emission pool
+# (emission = 1 per tempo). A Sybil split into k identities pays the
+# registration burn once:
+#   cost(k, burn)      = k * UNIT_COST * burn
+#   net_benefit(k)     = gross_leakage(k) - cost(k, burn)
+#   breakeven_burn(k)  = gross_leakage(k) / (k * UNIT_COST)
+#   tempos_to_recoup   = cost(k, burn) / gross_leakage_per_tempo(k)
+# The attacker abstains when every k has net_benefit <= 0. Deterring
+# an attacker with horizon H tempos needs burn >= H * breakeven_burn,
+# because the one-time burn is recouped from per-tempo leakage.
+COST_FORMULA = (
+    "cost(k, burn) = k * unit_cost * burn; "
+    "net_benefit(k) = gross_leakage(k) - cost(k, burn); "
+    "breakeven_burn(k) = gross_leakage(k) / (k * unit_cost); "
+    "tempos_to_recoup = cost(k, burn) / gross_leakage_per_tempo(k)")
+
+
+def attack_cost(k: int, burn: float,
+                unit_cost: float = UNIT_COST) -> float:
+    """One-time registration cost of a k-identity Sybil split."""
+    return k * unit_cost * burn
+
 
 def _kappa_key(kappa: float) -> str:
     return "inf" if np.isinf(kappa) else f"{kappa:g}"
 
 
-def evaluate_subnet(params: SubnetParams, seeds=range(40),
+def evaluate_subnet(params: SubnetParams, seeds=range(100),
                     kappas=KAPPAS, sybil_ks=SYBIL_KS) -> dict:
     """Per-kappa fidelity and per-(kappa, k) attack leakage for one subnet.
 
@@ -99,7 +122,8 @@ def evaluate_subnet(params: SubnetParams, seeds=range(40),
 
     def agg(vals):
         v = np.asarray(vals, dtype=float)
-        return {"mean": float(v.mean()), "std": float(v.std())}
+        return {"mean": float(v.mean()), "std": float(v.std()),
+                "mean_ci95": stats.bootstrap_mean_ci(v)}
 
     return {
         "fidelity": {_kappa_key(k): agg(fidelity[k]) for k in kappas},
@@ -108,6 +132,17 @@ def evaluate_subnet(params: SubnetParams, seeds=range(40),
             for k in kappas},
         "collusion_leakage": {_kappa_key(k): agg(collusion_leak[k])
                               for k in kappas},
+        "per_seed": {
+            "fidelity": {_kappa_key(k): [float(x) for x in fidelity[k]]
+                         for k in kappas},
+            "sybil_leakage": {
+                _kappa_key(k): {str(kk): [float(x) for x in sybil_leak[k][kk]]
+                                for kk in sybil_ks}
+                for k in kappas},
+            "collusion_leakage": {_kappa_key(k): [float(x) for x in collusion_leak[k]]
+                                  for k in kappas},
+        },
+        "n_seeds": len(list(seeds)),
     }
 
 
@@ -125,7 +160,7 @@ def best_response(sybil_by_k: dict, burn: float,
     for k_str, leak in sybil_by_k.items():
         k = int(k_str)
         gross = leak["mean"] if isinstance(leak, dict) else float(leak)
-        cost = k * unit_cost * burn
+        cost = attack_cost(k, burn, unit_cost)
         net = gross - cost
         if net > best["net_benefit"]:
             best = {"k_star": k, "gross_leakage": float(gross),
@@ -243,11 +278,88 @@ def recommend(points: list[dict], evaluation: dict) -> dict:
     }
 
 
-def run_subnet(label: str, params: SubnetParams, seeds=range(40)) -> dict:
+def _evaluation_from_seed_idx(per_seed: dict, idx) -> dict:
+    """Mean-only evaluation rebuilt from resampled per-seed values."""
+    def mean_of(vals):
+        return {"mean": float(np.mean([vals[i] for i in idx]))}
+    return {
+        "fidelity": {k: mean_of(v) for k, v in per_seed["fidelity"].items()},
+        "sybil_leakage": {
+            k: {kk: mean_of(v) for kk, v in by_k.items()}
+            for k, by_k in per_seed["sybil_leakage"].items()},
+        "collusion_leakage": {k: mean_of(v) for k, v in
+                              per_seed["collusion_leakage"].items()},
+    }
+
+
+def bootstrap_recommendation(evaluation: dict, rec: dict,
+                             n_boot: int = 1000,
+                             seed: int = 99_003) -> dict:
+    """Seed-bootstrap uncertainty for the recommended point.
+
+    Two views, both from resampling seeds (paired across kappa):
+    (a) conditional CIs — fidelity, worst-case leakage, and Sybil
+    breakeven burn at the originally chosen (kappa, burn) recomputed
+    per resample; (b) selection stability — the full recommend()
+    rule re-run per resample, recording how often each kappa/burn
+    wins. (b) is the honest answer to "the winner was picked on the
+    same grid it is judged on": a point that wins in most resamples
+    is a stable grid-conditional optimum, not a selection artifact.
+    """
+    per_seed = evaluation["per_seed"]
+    n = evaluation["n_seeds"]
+    chosen = rec["chosen"]
+    rng = np.random.default_rng(seed)
+    fids, worsts, bes = [], [], []
+    kappa_freq: dict[str, int] = {}
+    burn_freq: dict[str, int] = {}
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        ev = _evaluation_from_seed_idx(per_seed, idx)
+        pts = grid_points(ev)
+        if chosen is not None:
+            p = next(q for q in pts if q["kappa"] == chosen["kappa"]
+                     and q["burn"] == chosen["burn"])
+            fids.append(p["fidelity"])
+            worsts.append(p["worst_case_leakage"])
+            bes.append(breakeven_burn(ev["sybil_leakage"][chosen["kappa"]]))
+        try:
+            r = recommend(pts, ev)
+            ch = r["chosen"]
+            if ch is not None:
+                kappa_freq[ch["kappa"]] = kappa_freq.get(ch["kappa"], 0) + 1
+                bk = f"{ch['burn']:g}"
+                burn_freq[bk] = burn_freq.get(bk, 0) + 1
+        except StopIteration:
+            continue
+    def ci(vals):
+        if not vals:
+            return [0.0, 0.0]
+        return [float(np.quantile(vals, 0.025)),
+                float(np.quantile(vals, 0.975))]
+    total = max(sum(kappa_freq.values()), 1)
+    return {
+        "n_boot": n_boot,
+        "chosen_fidelity_ci95": ci(fids),
+        "chosen_worst_case_leakage_ci95": ci(worsts),
+        "chosen_breakeven_burn_ci95": ci(bes),
+        "selection_stability": {
+            "kappa_frequency": {k: v / total for k, v in
+                                sorted(kappa_freq.items())},
+            "burn_frequency": {k: v / total for k, v in
+                               sorted(burn_freq.items(),
+                                      key=lambda kv: float(kv[0]))},
+            "n_resamples_with_choice": int(total),
+        },
+    }
+
+
+def run_subnet(label: str, params: SubnetParams, seeds=range(100)) -> dict:
     evaluation = evaluate_subnet(params, seeds=seeds)
     points = grid_points(evaluation)
     frontier = pareto_frontier(points)
     rec = recommend(points, evaluation)
+    rec["bootstrap"] = bootstrap_recommendation(evaluation, rec)
     breakevens = {key: breakeven_burn(evaluation["sybil_leakage"][key])
                   for key in evaluation["sybil_leakage"]}
     return {
@@ -340,8 +452,12 @@ def write_outputs(results: dict, outdir: str) -> dict:
     charts = _charts(results, outdir)
     payload = {
         "description": "Mechanism search: clip kappa x registration burn "
-                       "sweep. Simulation outputs from the simplified "
-                       "consensus model; costs are normalized units.",
+                       "sweep with per-seed retention, bootstrap CIs "
+                       "on every mean, and seed-bootstrap selection "
+                       "stability for the recommended point. Cost "
+                       "accounting: " + COST_FORMULA + ". Simulation "
+                       "outputs from the simplified consensus model; "
+                       "costs are normalized units.",
         "kappas": [_kappa_key(k) for k in KAPPAS],
         "burns": list(BURNS),
         "sybil_ks": list(SYBIL_KS),
@@ -358,6 +474,7 @@ def write_outputs(results: dict, outdir: str) -> dict:
 
 
 def report_section(results: dict) -> str:
+    n_seeds = next(iter(results.values()))["evaluation"]["n_seeds"]
     lines = [
         "## 1. Mechanism search (roadmap item 3)",
         "",
@@ -368,14 +485,38 @@ def report_section(results: dict) -> str:
         "worst-case leakage is the max of Sybil effective leakage and "
         "30%-cartel collusion leakage. Fidelity is the Spearman "
         "correlation between consensus incentive and true quality under "
-        "honest weights. 40 seeds per subnet, common random numbers "
-        "across kappa. Full grid in `mechanism_metrics.json`; charts in "
+        "honest weights: rho is the Pearson correlation of average "
+        "ranks (tied values share their mean rank; see "
+        "`metrics._rankdata`), and its uncertainty comes from the "
+        f"seed bootstrap below. {n_seeds} seeds per subnet, common "
+        "random numbers across kappa, so kappa comparisons are paired. "
+        "Full grid in `mechanism_metrics.json`; charts in "
         "`chart_mechanism_pareto.png` and `chart_mechanism_heatmap.png`.",
+        "",
+        "Attack-cost accounting (all quantities are shares of one "
+        "normalized emission pool per tempo; burn is paid once):",
+        "",
+        "| Quantity | Formula | Unit |",
+        "|---|---|---|",
+        "| Registration cost of k identities | k x 0.02 x burn | pool shares, one-time |",
+        "| Net benefit of split k | gross leakage(k) - k x 0.02 x burn | pool shares per tempo |",
+        "| Breakeven burn for split k | gross leakage(k) / (k x 0.02) | burn multiplier |",
+        "| Tempos to recoup | cost(k, burn) / gross leakage per tempo(k) | tempos |",
+        "| Burn deterring horizon H | H x breakeven burn (at chosen kappa) | burn multiplier |",
+        "",
+        "Recommended points are grid-conditional optima: the best "
+        "point inside the swept kappa x burn grid under the stated "
+        "selection rule, not a claim about unswept parameter values. "
+        "Because the winner is selected on the same grid it is "
+        "judged on, each recommendation carries a seed-bootstrap "
+        "selection-stability frequency (how often the full "
+        "selection rule picks the same kappa across 1000 seed "
+        "resamples) beside its conditional 95% CIs.",
         "",
         "| Subnet | Default (kappa=1, burn=1) fidelity / worst leakage | "
         "Fidelity range over kappa | Sybil breakeven burn (kappa=1) | "
-        "Recommended point |",
-        "|---|---|---|---|---|",
+        "Recommended point [bootstrap 95% CI] | Selection stability |",
+        "|---|---|---|---|---|---|",
     ]
     for label, res in results.items():
         rec = res["recommendation"]
@@ -383,13 +524,27 @@ def report_section(results: dict) -> str:
         fids = [v["mean"] for v in res["evaluation"]["fidelity"].values()]
         be = res["sybil_breakeven_burn_by_kappa"]["1"]
         ch = rec["chosen"]
-        chosen = (f"kappa={ch['kappa']}, burn={ch['burn']:g}x "
-                  f"(fidelity {ch['fidelity']:.3f}, worst leakage "
-                  f"{100 * ch['worst_case_leakage']:.1f}%)" if ch else "none")
+        boot = rec.get("bootstrap", {})
+        if ch:
+            fci = boot.get("chosen_fidelity_ci95", [ch["fidelity"]] * 2)
+            wci = boot.get("chosen_worst_case_leakage_ci95",
+                           [ch["worst_case_leakage"]] * 2)
+            chosen = (f"kappa={ch['kappa']}, burn={ch['burn']:g}x "
+                      f"(fidelity {ch['fidelity']:.3f} "
+                      f"[{fci[0]:.3f}, {fci[1]:.3f}], worst leakage "
+                      f"{100 * ch['worst_case_leakage']:.1f}% "
+                      f"[{100 * wci[0]:.1f}, {100 * wci[1]:.1f}])")
+            stab = boot.get("selection_stability", {})
+            kf = stab.get("kappa_frequency", {}).get(ch["kappa"], 0.0)
+            stability = f"kappa={ch['kappa']} wins {100 * kf:.0f}% of resamples"
+        else:
+            chosen = "none"
+            stability = "-"
         lines.append(
             f"| {label} | {d['fidelity']:.3f} / "
             f"{100 * d['worst_case_leakage']:.1f}% | "
-            f"{min(fids):.3f}-{max(fids):.3f} | {be:.2f}x | {chosen} |")
+            f"{min(fids):.3f}-{max(fids):.3f} | {be:.2f}x | {chosen} | "
+            f"{stability} |")
     lines += ["", "Per-subnet reading (thresholds derived from each grid: "
               "fidelity floor = fidelity at kappa=1; leakage ceiling = "
               "worst-case leakage at the default point (kappa=1, burn=1), "
@@ -433,9 +588,9 @@ def report_section(results: dict) -> str:
             f"Sybil defense is burn: splits stop paying above "
             f"{res['sybil_breakeven_burn_by_kappa']['1']:.2f}x unit cost at "
             f"kappa=1. "
-            + (f"Recommended: kappa={ch['kappa']}, burn={ch['burn']:g}x — "
-               f"fidelity {ch['fidelity']:.3f} (floor "
-               f"{rec['fidelity_floor']:.3f}), worst-case leakage "
+            + (f"Grid-conditional recommendation: kappa={ch['kappa']}, "
+               f"burn={ch['burn']:g}x — fidelity {ch['fidelity']:.3f} "
+               f"(floor {rec['fidelity_floor']:.3f}), worst-case leakage "
                f"{100 * ch['worst_case_leakage']:.1f}% (ceiling "
                f"{100 * rec['leakage_ceiling']:.1f}%), burn at "
                f"{ch['burn'] / rec['chosen_kappa_breakeven_burn']:.1f}x the "
@@ -450,42 +605,60 @@ def report_section(results: dict) -> str:
         "multiplier b the fastest-recouping split breaks even after "
         "b / breakeven_burn tempos; deterring an attacker with horizon "
         "H tempos therefore requires burn >= H x breakeven_burn "
-        "(normalized units, at the chosen kappa):",
+        "(normalized units, at the chosen kappa). The 50-tempo column "
+        "carries the breakeven's bootstrap CI through the same "
+        "formula, so it reads as a range, not a point claim:",
         "",
-        "| Subnet | Breakeven burn | Tempos to recoup at burn=1x | "
-        "Burn to deter 10 tempos | Burn to deter 50 tempos |",
+        "| Subnet | Breakeven burn [95% CI] | Tempos to recoup at burn=1x | "
+        "Burn to deter 10 tempos | Burn to deter 50 tempos [CI range] |",
         "|---|---|---|---|---|",
     ]
     for label, res in results.items():
         be = res["recommendation"]["chosen_kappa_breakeven_burn"]
+        bci = res["recommendation"].get("bootstrap", {}).get(
+            "chosen_breakeven_burn_ci95", [be, be])
         lines.append(
-            f"| {label} | {be:.2f}x | {1.0 / be:.1f} | {10 * be:.1f}x | "
-            f"{50 * be:.0f}x |")
+            f"| {label} | {be:.2f}x [{bci[0]:.2f}, {bci[1]:.2f}] | "
+            f"{1.0 / be:.1f} | {10 * be:.1f}x | "
+            f"{50 * be:.0f}x [{50 * bci[0]:.0f}, {50 * bci[1]:.0f}] |")
+    syn = results.get("synthetic default", {})
+    real_gains = []
+    for label, res in results.items():
+        if "real" in label:
+            f1 = res["evaluation"]["fidelity"]["1"]["mean"]
+            f125 = res["evaluation"]["fidelity"]["1.25"]["mean"]
+            f15 = res["evaluation"]["fidelity"]["1.5"]["mean"]
+            real_gains.append(max(f125, f15) - f1)
+    gain_txt = (f"{min(real_gains):+.3f} to {max(real_gains):+.3f}"
+                if real_gains else "n/a")
     lines += [
         "",
-        "Designer takeaway: the kappa region 1-1.5 is where the "
-        "frontier lives. On the synthetic default, raising kappa past "
-        "1.25 buys +0.012 Spearman fidelity but reopens collusion "
-        "leakage (1.1% at kappa=1, 2.1% at 1.5, 6.3% unclipped), so "
-        "kappa=1 with burn=2x is the recommendation. On the real "
-        "calibrated subnets kappa=1.25-1.5 gains +0.013 to +0.016 "
-        "fidelity at no measured leakage cost — not because clipping "
-        "is unnecessary, but because at stake sigma 4.2-4.8 the "
-        "stake-weighted median is already dominated by top "
+        "Designer takeaway, conditional on this grid and model: the "
+        "kappa region 1-1.5 is where the frontier lives. On the "
+        "synthetic default, raising kappa past 1.25 trades fidelity "
+        "against reopened collusion leakage (see the per-subnet "
+        "reading), so the selection rule keeps kappa at the low end "
+        "there. On the real calibrated subnets kappa=1.25-1.5 gains "
+        f"{gain_txt} Spearman fidelity over kappa=1 at no measured "
+        "leakage cost within bootstrap uncertainty — not because "
+        "clipping is unnecessary, but because at stake sigma 4.2-4.8 "
+        "the stake-weighted median is already dominated by top "
         "validators and the 30% cartel is typically a single "
         "validator whose boost dilutes across ~245 miners; the "
-        "checkpoint collusion "
-        "sweep's median-capture cliff is the relevant risk there, and "
-        "it argues for keeping kappa at the low end of the region. "
-        "Burn, not kappa, is the Sybil lever, and it must be set "
-        "against attacker persistence: the recommended burns (a 2x "
-        "margin over single-tempo breakeven) deter only attackers "
-        "with horizons of roughly 2-6 tempos in amortized terms. A "
-        "subnet expecting persistent Sybil pressure needs burn "
-        "scaling with horizon per the table above, duplicate-"
-        "detection discounting by validators (the scenario's 50% "
-        "partial discount is already assumed), or both — kappa "
-        "cannot substitute.",
+        "checkpoint collusion sweep's median-capture cliff is the "
+        "relevant risk there, and it argues for keeping kappa at "
+        "the low end of the region. Burn, not kappa, is the Sybil "
+        "lever, and it must be set against attacker persistence: "
+        "the recommended burns (a 2x margin over single-tempo "
+        "breakeven) deter only attackers with horizons of roughly "
+        "2-6 tempos in amortized terms. A subnet expecting "
+        "persistent Sybil pressure needs burn scaling with horizon "
+        "per the table above, duplicate-detection discounting by "
+        "validators (the scenario's 50% partial discount is already "
+        "assumed), or both — kappa cannot substitute. Where a "
+        "selection-stability frequency is well below 100%, read "
+        "the recommended kappa as one of a near-tied set rather "
+        "than a uniquely identified optimum.",
         "",
     ]
     return "\n".join(lines)

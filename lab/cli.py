@@ -33,6 +33,11 @@ def main(argv=None) -> int:
                       "sleeper analysis (synthetic + real netuid 1/8/19)")
     p_final.add_argument("--outdir", default="examples-mechanism")
 
+    p_rep = sub.add_parser(
+        "reproduce", help="rerun the final suite, rewrite "
+                          "requirements.lock, print runtimes and seed schemes")
+    p_rep.add_argument("--outdir", default="examples-mechanism")
+
     args = parser.parse_args(argv)
     params = SubnetParams()
     note = ""
@@ -43,6 +48,23 @@ def main(argv=None) -> int:
                 f"(netuid {snap['netuid']}, {len(snap['neurons'])} neurons"
                 + (", synthetic test snapshot" if snap.get("synthetic") else "")
                 + f"; stake lognormal sigma = {params.stake_sigma:.2f}).")
+
+    if args.cmd == "reproduce":
+        lock = final.write_requirements_lock("requirements.lock")
+        print(f"Requirements lock: {lock}")
+        with open(lock, encoding="utf-8") as f:
+            print(f.read().strip())
+        out = final.run_final(outdir=args.outdir)
+        t = out["timings"]
+        print(f"Report:  {out['report']}")
+        print(f"Mechanism metrics: {out['mechanism']['metrics']}")
+        print(f"Detection metrics: {out['detection']['metrics']}")
+        print(f"Tempo metrics:     {out['tempo']['metrics']}")
+        print(f"Runtime: mechanism {t['mechanism_s']:.0f}s, "
+              f"detection {t['detection_s']:.0f}s, "
+              f"tempo {t['tempo_s']:.0f}s, total {t['total_s']:.0f}s")
+        print(f"Seed schemes: {final.SEED_SCHEMES}")
+        return 0
 
     if args.cmd == "final":
         out = final.run_final(outdir=args.outdir)

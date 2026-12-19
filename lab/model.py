@@ -92,6 +92,20 @@ def _stake_weighted_median(values: np.ndarray, weights: np.ndarray) -> float:
     return float(v[np.searchsorted(cw, 0.5 * cw[-1])])
 
 
+def _stake_weighted_medians(W: np.ndarray, share: np.ndarray) -> np.ndarray:
+    """Column-wise stake-weighted medians of W (validators x miners).
+
+    Vectorized form of _stake_weighted_median per column: sort each
+    column, walk the cumulative stake share (which sums to 1), and
+    take the first value whose cumulative share reaches 0.5.
+    """
+    order = np.argsort(W, axis=0)
+    sorted_w = np.take_along_axis(W, order, axis=0)
+    cw = np.cumsum(share[order], axis=0)
+    idx = np.minimum((cw < 0.5).sum(axis=0), W.shape[0] - 1)
+    return sorted_w[idx, np.arange(W.shape[1])]
+
+
 def consensus_incentive(subnet: Subnet, W: np.ndarray,
                         clip_kappa: float | None = None) -> np.ndarray:
     """Stake-weighted consensus incentive, with optional Yuma-style clipping.
@@ -107,8 +121,7 @@ def consensus_incentive(subnet: Subnet, W: np.ndarray,
     if np.isinf(kappa):
         inc = mean_w
     else:
-        med = np.array([_stake_weighted_median(W[:, i], share)
-                        for i in range(subnet.n_miners)])
+        med = _stake_weighted_medians(W, share)
         inc = np.minimum(mean_w, kappa * med)
     total = inc.sum()
     if total <= 0:

@@ -1,0 +1,5 @@
+# Subnet Robustness Lab — pinned runtime for the final suite.
+# Regenerate with: python -m lab.cli reproduce
+# python 3.12.3
+numpy==1.26.4
+matplotlib==3.6.3

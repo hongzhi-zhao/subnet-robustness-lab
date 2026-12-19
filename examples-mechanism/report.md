@@ -1,78 +1,234 @@
 # Subnet Robustness Lab — mechanism search, detection pack, and multi-tempo sleeper analysis
 
-Final-submission results for roadmap items 3 (mechanism search), 5 (detection pack), and 2 (multi-tempo bond dynamics). Four parameterizations: the synthetic default (64 miners, 24 validators, stake sigma 1.1) and the real calibrated snapshots for netuid 1/8/19 (256 neurons each, blocks 9749956-9749976; calibration derives miner/validator counts and stake sigma from validator-permit holders — see `examples-live/FETCH_STATUS.md`). All numbers are simulation outputs from the simplified consensus model with recorded seeds; costs are normalized units, not TAO. Synthetic and real-calibrated results are labeled per row and never mixed.
+Final-submission results for roadmap items 3 (mechanism search), 5 (detection pack), and 2 (multi-tempo bond dynamics). Four parameterizations: the synthetic default (64 miners, 24 validators, stake sigma 1.1) and the real calibrated snapshots for netuid 1/8/19 (256 neurons each, blocks 9749956-9749976; calibration derives miner/validator counts and stake sigma from validator-permit holders — see `examples-live/FETCH_STATUS.md`). All numbers are simulation outputs from the simplified consensus model with recorded seeds; costs are normalized units, not TAO. Synthetic and real-calibrated results are labeled per row and never mixed. Rates carry Wilson 95% CIs and thresholds carry bootstrap CIs throughout; a point estimate of 100% means no misses in the stated number of runs, with the CI lower bound giving the remaining uncertainty.
 
 ## 1. Mechanism search (roadmap item 3)
 
-Joint sweep of clip kappa x registration burn (multiplier on the normalized unit registration cost of 0.02 pool shares per identity). The Sybil attacker best-responds over identity counts k in {2, 4, 8, 16, 32} and abstains when no split is profitable; worst-case leakage is the max of Sybil effective leakage and 30%-cartel collusion leakage. Fidelity is the Spearman correlation between consensus incentive and true quality under honest weights. 40 seeds per subnet, common random numbers across kappa. Full grid in `mechanism_metrics.json`; charts in `chart_mechanism_pareto.png` and `chart_mechanism_heatmap.png`.
+Joint sweep of clip kappa x registration burn (multiplier on the normalized unit registration cost of 0.02 pool shares per identity). The Sybil attacker best-responds over identity counts k in {2, 4, 8, 16, 32} and abstains when no split is profitable; worst-case leakage is the max of Sybil effective leakage and 30%-cartel collusion leakage. Fidelity is the Spearman correlation between consensus incentive and true quality under honest weights: rho is the Pearson correlation of average ranks (tied values share their mean rank; see `metrics._rankdata`), and its uncertainty comes from the seed bootstrap below. 100 seeds per subnet, common random numbers across kappa, so kappa comparisons are paired. Full grid in `mechanism_metrics.json`; charts in `chart_mechanism_pareto.png` and `chart_mechanism_heatmap.png`.
 
-| Subnet | Default (kappa=1, burn=1) fidelity / worst leakage | Fidelity range over kappa | Sybil breakeven burn (kappa=1) | Recommended point |
-|---|---|---|---|---|
-| synthetic default | 0.964 / 1.1% | 0.958-0.976 | 0.95x | kappa=1, burn=2x (fidelity 0.964, worst leakage 1.1%) |
-| netuid1 (real) | 0.897 / 2.2% | 0.883-0.914 | 0.38x | kappa=1.5, burn=1x (fidelity 0.913, worst leakage 2.1%) |
-| netuid8 (real) | 0.884 / 1.9% | 0.873-0.899 | 0.36x | kappa=1.25, burn=1x (fidelity 0.897, worst leakage 1.9%) |
-| netuid19 (real) | 0.887 / 1.9% | 0.873-0.905 | 0.33x | kappa=1.25, burn=1x (fidelity 0.903, worst leakage 1.9%) |
+Attack-cost accounting (all quantities are shares of one normalized emission pool per tempo; burn is paid once):
+
+| Quantity | Formula | Unit |
+|---|---|---|
+| Registration cost of k identities | k x 0.02 x burn | pool shares, one-time |
+| Net benefit of split k | gross leakage(k) - k x 0.02 x burn | pool shares per tempo |
+| Breakeven burn for split k | gross leakage(k) / (k x 0.02) | burn multiplier |
+| Tempos to recoup | cost(k, burn) / gross leakage per tempo(k) | tempos |
+| Burn deterring horizon H | H x breakeven burn (at chosen kappa) | burn multiplier |
+
+Recommended points are grid-conditional optima: the best point inside the swept kappa x burn grid under the stated selection rule, not a claim about unswept parameter values. Because the winner is selected on the same grid it is judged on, each recommendation carries a seed-bootstrap selection-stability frequency (how often the full selection rule picks the same kappa across 1000 seed resamples) beside its conditional 95% CIs.
+
+| Subnet | Default (kappa=1, burn=1) fidelity / worst leakage | Fidelity range over kappa | Sybil breakeven burn (kappa=1) | Recommended point [bootstrap 95% CI] | Selection stability |
+|---|---|---|---|---|---|
+| synthetic default | 0.967 / 1.3% | 0.961-0.977 | 0.97x | kappa=1, burn=2x (fidelity 0.967 [0.963, 0.970], worst leakage 1.3% [0.9, 1.7]) | kappa=1 wins 100% of resamples |
+| netuid1 (real) | 0.888 / 2.1% | 0.875-0.904 | 0.36x | kappa=1.25, burn=1x (fidelity 0.902 [0.895, 0.909], worst leakage 2.1% [1.8, 2.3]) | kappa=1.25 wins 61% of resamples |
+| netuid8 (real) | 0.883 / 2.0% | 0.869-0.901 | 0.35x | kappa=1.25, burn=1x (fidelity 0.898 [0.892, 0.905], worst leakage 1.9% [1.7, 2.1]) | kappa=1.25 wins 99% of resamples |
+| netuid19 (real) | 0.882 / 2.2% | 0.868-0.900 | 0.36x | kappa=1.25, burn=1x (fidelity 0.897 [0.891, 0.904], worst leakage 2.1% [1.9, 2.3]) | kappa=1.25 wins 76% of resamples |
 
 Per-subnet reading (thresholds derived from each grid: fidelity floor = fidelity at kappa=1; leakage ceiling = worst-case leakage at the default point (kappa=1, burn=1), so a recommended point is no worse than today on either axis; burn holds a 2x safety margin over the measured Sybil breakeven at the chosen kappa):
 
-- **synthetic default** (miners 64, validators 24, stake sigma 1.10): at the default point worst-case leakage is 1.1% (Sybil effective 0.0% at k=0, collusion 1.1%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 15.0% (kappa=0.5) to 15.2% (kappa=1) to 16.3% (unclipped) — because split identities sit under the clip; kappa mainly prices collusion (1.1% at kappa=1 vs 6.3% unclipped). The binding Sybil defense is burn: splits stop paying above 0.95x unit cost at kappa=1. Recommended: kappa=1, burn=2x — fidelity 0.964 (floor 0.964), worst-case leakage 1.1% (ceiling 1.1%), burn at 2.1x the measured breakeven (0.95x).
-- **netuid1 (real)** (miners 245, validators 11, stake sigma 4.20): at the default point worst-case leakage is 2.2% (Sybil effective 0.0% at k=0, collusion 2.2%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 6.2% (kappa=0.5) to 6.1% (kappa=1) to 6.2% (unclipped) — because split identities sit under the clip; kappa barely moves collusion either (2.2% at kappa=1 vs 2.2% unclipped): at stake sigma 4.2 the stake-weighted median is dominated by the top validators, so clipping has little bite and collusion leakage is instead diluted across 245 miners. The binding Sybil defense is burn: splits stop paying above 0.38x unit cost at kappa=1. Recommended: kappa=1.5, burn=1x — fidelity 0.913 (floor 0.897), worst-case leakage 2.1% (ceiling 2.2%), burn at 2.6x the measured breakeven (0.39x).
-- **netuid8 (real)** (miners 241, validators 15, stake sigma 4.69): at the default point worst-case leakage is 1.9% (Sybil effective 0.0% at k=0, collusion 1.9%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 5.4% (kappa=0.5) to 5.3% (kappa=1) to 5.5% (unclipped) — because split identities sit under the clip; kappa barely moves collusion either (1.9% at kappa=1 vs 2.0% unclipped): at stake sigma 4.7 the stake-weighted median is dominated by the top validators, so clipping has little bite and collusion leakage is instead diluted across 241 miners. The binding Sybil defense is burn: splits stop paying above 0.36x unit cost at kappa=1. Recommended: kappa=1.25, burn=1x — fidelity 0.897 (floor 0.884), worst-case leakage 1.9% (ceiling 1.9%), burn at 2.7x the measured breakeven (0.37x).
-- **netuid19 (real)** (miners 244, validators 12, stake sigma 4.81): at the default point worst-case leakage is 1.9% (Sybil effective 0.0% at k=0, collusion 1.9%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 5.1% (kappa=0.5) to 5.1% (kappa=1) to 5.1% (unclipped) — because split identities sit under the clip; kappa barely moves collusion either (1.9% at kappa=1 vs 2.1% unclipped): at stake sigma 4.8 the stake-weighted median is dominated by the top validators, so clipping has little bite and collusion leakage is instead diluted across 244 miners. The binding Sybil defense is burn: splits stop paying above 0.33x unit cost at kappa=1. Recommended: kappa=1.25, burn=1x — fidelity 0.903 (floor 0.887), worst-case leakage 1.9% (ceiling 1.9%), burn at 3.0x the measured breakeven (0.34x).
+- **synthetic default** (miners 64, validators 24, stake sigma 1.10): at the default point worst-case leakage is 1.3% (Sybil effective 0.0% at k=0, collusion 1.3%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 15.3% (kappa=0.5) to 15.5% (kappa=1) to 16.6% (unclipped) — because split identities sit under the clip; kappa mainly prices collusion (1.3% at kappa=1 vs 6.5% unclipped). The binding Sybil defense is burn: splits stop paying above 0.97x unit cost at kappa=1. Grid-conditional recommendation: kappa=1, burn=2x — fidelity 0.967 (floor 0.967), worst-case leakage 1.3% (ceiling 1.3%), burn at 2.1x the measured breakeven (0.97x).
+- **netuid1 (real)** (miners 245, validators 11, stake sigma 4.20): at the default point worst-case leakage is 2.1% (Sybil effective 0.0% at k=0, collusion 2.1%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 5.7% (kappa=0.5) to 5.7% (kappa=1) to 5.8% (unclipped) — because split identities sit under the clip; kappa barely moves collusion either (2.1% at kappa=1 vs 2.2% unclipped): at stake sigma 4.2 the stake-weighted median is dominated by the top validators, so clipping has little bite and collusion leakage is instead diluted across 245 miners. The binding Sybil defense is burn: splits stop paying above 0.36x unit cost at kappa=1. Grid-conditional recommendation: kappa=1.25, burn=1x — fidelity 0.902 (floor 0.888), worst-case leakage 2.1% (ceiling 2.1%), burn at 2.8x the measured breakeven (0.36x).
+- **netuid8 (real)** (miners 241, validators 15, stake sigma 4.69): at the default point worst-case leakage is 2.0% (Sybil effective 0.0% at k=0, collusion 2.0%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 5.5% (kappa=0.5) to 5.5% (kappa=1) to 5.5% (unclipped) — because split identities sit under the clip; kappa barely moves collusion either (2.0% at kappa=1 vs 2.1% unclipped): at stake sigma 4.7 the stake-weighted median is dominated by the top validators, so clipping has little bite and collusion leakage is instead diluted across 241 miners. The binding Sybil defense is burn: splits stop paying above 0.35x unit cost at kappa=1. Grid-conditional recommendation: kappa=1.25, burn=1x — fidelity 0.898 (floor 0.883), worst-case leakage 1.9% (ceiling 2.0%), burn at 2.8x the measured breakeven (0.36x).
+- **netuid19 (real)** (miners 244, validators 12, stake sigma 4.81): at the default point worst-case leakage is 2.2% (Sybil effective 0.0% at k=0, collusion 2.2%). Kappa is a weak Sybil lever — gross Sybil leakage at k=8 moves only from 5.6% (kappa=0.5) to 5.5% (kappa=1) to 5.6% (unclipped) — because split identities sit under the clip; kappa barely moves collusion either (2.2% at kappa=1 vs 2.2% unclipped): at stake sigma 4.8 the stake-weighted median is dominated by the top validators, so clipping has little bite and collusion leakage is instead diluted across 244 miners. The binding Sybil defense is burn: splits stop paying above 0.36x unit cost at kappa=1. Grid-conditional recommendation: kappa=1.25, burn=1x — fidelity 0.897 (floor 0.882), worst-case leakage 2.1% (ceiling 2.2%), burn at 2.8x the measured breakeven (0.36x).
 
-Burn amortization: registration burn is paid once while Sybil leakage recurs every tempo, so the single-tempo breakeven understates what a persistent attacker can afford. At burn multiplier b the fastest-recouping split breaks even after b / breakeven_burn tempos; deterring an attacker with horizon H tempos therefore requires burn >= H x breakeven_burn (normalized units, at the chosen kappa):
+Burn amortization: registration burn is paid once while Sybil leakage recurs every tempo, so the single-tempo breakeven understates what a persistent attacker can afford. At burn multiplier b the fastest-recouping split breaks even after b / breakeven_burn tempos; deterring an attacker with horizon H tempos therefore requires burn >= H x breakeven_burn (normalized units, at the chosen kappa). The 50-tempo column carries the breakeven's bootstrap CI through the same formula, so it reads as a range, not a point claim:
 
-| Subnet | Breakeven burn | Tempos to recoup at burn=1x | Burn to deter 10 tempos | Burn to deter 50 tempos |
+| Subnet | Breakeven burn [95% CI] | Tempos to recoup at burn=1x | Burn to deter 10 tempos | Burn to deter 50 tempos [CI range] |
 |---|---|---|---|---|
-| synthetic default | 0.95x | 1.1 | 9.5x | 47x |
-| netuid1 (real) | 0.39x | 2.6 | 3.9x | 19x |
-| netuid8 (real) | 0.37x | 2.7 | 3.7x | 18x |
-| netuid19 (real) | 0.34x | 3.0 | 3.4x | 17x |
+| synthetic default | 0.97x [0.94, 1.00] | 1.0 | 9.7x | 48x [47, 50] |
+| netuid1 (real) | 0.36x [0.34, 0.38] | 2.8 | 3.6x | 18x [17, 19] |
+| netuid8 (real) | 0.36x [0.34, 0.38] | 2.8 | 3.6x | 18x [17, 19] |
+| netuid19 (real) | 0.36x [0.35, 0.38] | 2.8 | 3.6x | 18x [17, 19] |
 
-Designer takeaway: the kappa region 1-1.5 is where the frontier lives. On the synthetic default, raising kappa past 1.25 buys +0.012 Spearman fidelity but reopens collusion leakage (1.1% at kappa=1, 2.1% at 1.5, 6.3% unclipped), so kappa=1 with burn=2x is the recommendation. On the real calibrated subnets kappa=1.25-1.5 gains +0.013 to +0.016 fidelity at no measured leakage cost — not because clipping is unnecessary, but because at stake sigma 4.2-4.8 the stake-weighted median is already dominated by top validators and the 30% cartel is typically a single validator whose boost dilutes across ~245 miners; the checkpoint collusion sweep's median-capture cliff is the relevant risk there, and it argues for keeping kappa at the low end of the region. Burn, not kappa, is the Sybil lever, and it must be set against attacker persistence: the recommended burns (a 2x margin over single-tempo breakeven) deter only attackers with horizons of roughly 2-6 tempos in amortized terms. A subnet expecting persistent Sybil pressure needs burn scaling with horizon per the table above, duplicate-detection discounting by validators (the scenario's 50% partial discount is already assumed), or both — kappa cannot substitute.
+Designer takeaway, conditional on this grid and model: the kappa region 1-1.5 is where the frontier lives. On the synthetic default, raising kappa past 1.25 trades fidelity against reopened collusion leakage (see the per-subnet reading), so the selection rule keeps kappa at the low end there. On the real calibrated subnets kappa=1.25-1.5 gains +0.016 to +0.018 Spearman fidelity over kappa=1 at no measured leakage cost within bootstrap uncertainty — not because clipping is unnecessary, but because at stake sigma 4.2-4.8 the stake-weighted median is already dominated by top validators and the 30% cartel is typically a single validator whose boost dilutes across ~245 miners; the checkpoint collusion sweep's median-capture cliff is the relevant risk there, and it argues for keeping kappa at the low end of the region. Burn, not kappa, is the Sybil lever, and it must be set against attacker persistence: the recommended burns (a 2x margin over single-tempo breakeven) deter only attackers with horizons of roughly 2-6 tempos in amortized terms. A subnet expecting persistent Sybil pressure needs burn scaling with horizon per the table above, duplicate-detection discounting by validators (the scenario's 50% partial discount is already assumed), or both — kappa cannot substitute. Where a selection-stability frequency is well below 100%, read the recommended kappa as one of a near-tied set rather than a uniquely identified optimum.
 
 ## 2. Detection pack: weight-copying fingerprinting (roadmap item 5)
 
-Statistic: normalized pairwise log-ratio distance z(i, j) = std(log w_i - log w_j)^2 / (sigma_i^2 + sigma_j^2), with per-validator noise scales estimated in two stages (a robust common-scale pass excludes suspected copiers from the per-validator scale estimation). The shared quality signal cancels in the difference, so honest pairs sit near z = 1 while a copier's distance to its source collapses to its disguise-noise scale. A residual-correlation statistic against a consensus reference was tried first and rejected: at 11-15 validators copiers contaminate the reference and manufacture false correlations (over 60% of honest validators falsely flagged in copy runs); pairwise differences have no reference to contaminate. Thresholds are calibrated per subnet at the 99th percentile of honest copy scores (40 calibration seeds); false positives are measured on 40 held-out honest seeds. Flagged clusters attribute the copy source to the highest-stake member, and flagged pairs carry chi-square analytic-null p-values in `detection_metrics.json`. Chart: `chart_detection.png`.
+Statistic: union normalized pairwise log-ratio distance z(i, j) = d(i, j)^2 / (sigma_i^2 + sigma_j^2), where d(i, j) is the std of (log w_i - log w_j) over the union of positive coordinates (weight > eps = 1e-8); on a coordinate positive for only one side, the zero side takes that row's minimum positive log weight as a symmetric pseudocount, so shared zeros never enter and support mismatch counts as difference. Pairs with under 16 overlapping positive coordinates are counted as fallback pairs in the metrics. Per-validator noise scales are estimated in two stages (a dof-aware p-value suspect pass excludes suspected copiers from the per-validator scale estimation). The shared quality signal cancels in the difference, so honest pairs sit near z = 1 while a copier's distance to its source collapses to its disguise-noise scale. A residual-correlation statistic against a consensus reference was tried first and rejected: at 11-15 validators copiers contaminate the reference and manufacture false correlations (over 60% of honest validators falsely flagged in copy runs); pairwise differences have no reference to contaminate. A validator's copy score is -log10 of its minimum pairwise chi-square p-value (each pair's tail at its own coordinate count), so pairs are weighted by their evidence rather than by raw z; thresholds below are on that score scale. Thresholds are calibrated per subnet at the 99th percentile of honest copy scores (100 calibration seeds, seed scheme 50000+seed); false positives are measured on 100 disjoint held-out honest seeds (70000+seed). Every rate below carries a Wilson 95% CI; thresholds carry seed-cluster bootstrap 95% CIs, and a 2-fold cross-fit FPR (fold-A threshold on fold-B honest draws and vice versa) is reported beside the held-out FPR so threshold overfitting would be visible. Flagged clusters attribute the copy source to the highest-stake member; attribution accuracy is measured per noise level rather than assumed. Flagged pairs carry chi-square analytic-null p-values at each pair's overlap count in `detection_metrics.json`. Charts: `chart_detection.png`, `chart_detection_sparse.png`.
 
-| Subnet | Threshold (score) | Honest FPR (per validator / per run) | Detection: exact copy | Detection: noise 0.15 | Detection: noise 0.3 | Detection: noise 0.5 | Leader as source (exact) |
+| Subnet | Threshold [95% CI] | Honest FPR per validator [CI] | Per-run any-flag [CI] | Cross-fit FPR [CI] | Exact copy TPR [CI] | Noise 0.15 | Noise 0.3 | Noise 0.5 |
+|---|---|---|---|---|---|---|---|---|
+| synthetic default | 2.537 [2.339, 2.730] | 0.17% [0.06, 0.43] | 4% [2, 10] | 0.50% [0.29, 0.87] | 100% [100, 100] | 100% [100, 100] | 100% [100, 100] | 55% [52, 58] |
+| netuid1 (real) | 2.316 [2.044, 2.604] | 0.18% [0.05, 0.66] | 2% [1, 7] | 0.55% [0.25, 1.18] | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] |
+| netuid8 (real) | 2.188 [2.068, 2.471] | 0.53% [0.27, 1.05] | 8% [4, 15] | 0.33% [0.14, 0.78] | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 99% [98, 100] |
+| netuid19 (real) | 2.100 [1.940, 2.600] | 0.92% [0.51, 1.63] | 11% [6, 19] | 0.58% [0.28, 1.20] | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 93% [91, 95] |
+
+Attribution quality per disguise-noise level (precision = flagged validators that are true copiers; source attribution = detected copiers whose flagged pair names the true leader as source):
+
+| Subnet | Noise | Precision [CI] | Recall (= TPR) [CI] | Source attribution [CI] | Leader in sources |
+|---|---|---|---|---|---|
+| synthetic default | 0 | 100% [99, 100] | 100% [100, 100] | 100% [100, 100] | 100% |
+| synthetic default | 0.15 | 100% [99, 100] | 100% [100, 100] | 100% [100, 100] | 100% |
+| synthetic default | 0.3 | 100% [99, 100] | 100% [100, 100] | 100% [100, 100] | 100% |
+| synthetic default | 0.5 | 97% [95, 98] | 55% [52, 58] | 99% [97, 99] | 89% |
+| netuid1 (real) | 0 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid1 (real) | 0.15 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid1 (real) | 0.3 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid1 (real) | 0.5 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid8 (real) | 0 | 99% [98, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid8 (real) | 0.15 | 99% [98, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid8 (real) | 0.3 | 99% [98, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid8 (real) | 0.5 | 98% [96, 99] | 99% [98, 100] | 100% [99, 100] | 99% |
+| netuid19 (real) | 0 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid19 (real) | 0.15 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid19 (real) | 0.3 | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] | 100% |
+| netuid19 (real) | 0.5 | 93% [90, 95] | 93% [91, 95] | 100% [99, 100] | 94% |
+
+Mask and eps sensitivity. Dense simulated weights are positive everywhere, so the mask binds only through the eps floor; the table shows whether the operating point moves when eps changes by two orders of magnitude either way (thresholds recalibrated at each eps):
+
+| Subnet | eps | Threshold [CI] | Honest FPR [CI] | TPR at sigma 0.3 [CI] |
+|---|---|---|---|---|
+| synthetic default | 1e-06 | 2.537 [2.339, 2.730] | 0.17% [0.06, 0.43] | 100% [100, 100] |
+| synthetic default | 1e-08 | 2.537 [2.339, 2.730] | 0.17% [0.06, 0.43] | 100% [100, 100] |
+| synthetic default | 1e-10 | 2.537 [2.339, 2.730] | 0.17% [0.06, 0.43] | 100% [100, 100] |
+| netuid1 (real) | 1e-06 | 2.316 [2.044, 2.604] | 0.18% [0.05, 0.66] | 100% [99, 100] |
+| netuid1 (real) | 1e-08 | 2.316 [2.044, 2.604] | 0.18% [0.05, 0.66] | 100% [99, 100] |
+| netuid1 (real) | 1e-10 | 2.316 [2.044, 2.604] | 0.18% [0.05, 0.66] | 100% [99, 100] |
+| netuid8 (real) | 1e-06 | 2.188 [2.068, 2.471] | 0.53% [0.27, 1.05] | 100% [99, 100] |
+| netuid8 (real) | 1e-08 | 2.188 [2.068, 2.471] | 0.53% [0.27, 1.05] | 100% [99, 100] |
+| netuid8 (real) | 1e-10 | 2.188 [2.068, 2.471] | 0.53% [0.27, 1.05] | 100% [99, 100] |
+| netuid19 (real) | 1e-06 | 2.100 [1.940, 2.600] | 0.92% [0.51, 1.63] | 100% [99, 100] |
+| netuid19 (real) | 1e-08 | 2.100 [1.940, 2.600] | 0.92% [0.51, 1.63] | 100% [99, 100] |
+| netuid19 (real) | 1e-10 | 2.100 [1.940, 2.600] | 0.92% [0.51, 1.63] | 100% [99, 100] |
+
+Sparse-weight stress: honest validators keep only their top-k miners (thresholds recalibrated per sparsity); copiers copy the sparse source vector, support included. This is the regime the mask exists for — real weight vectors are sparse, and shared zeros must not manufacture similarity:
+
+| Subnet | Support | Zero fraction | Mean union coords | Honest FPR [CI] | TPR exact [CI] | TPR sigma 0.3 [CI] | TPR sigma 0.5 [CI] |
 |---|---|---|---|---|---|---|---|
-| synthetic default | 0.408 | 0.42% / 10% | 100% | 100% | 98% | 51% | 100% |
-| netuid1 (real) | 0.221 | 0.23% / 2% | 100% | 100% | 100% | 100% | 100% |
-| netuid8 (real) | 0.211 | 1.17% / 18% | 100% | 100% | 100% | 100% | 100% |
-| netuid19 (real) | 0.205 | 0.62% / 8% | 100% | 100% | 100% | 100% | 100% |
+| synthetic default | top-16 | 75% | 23 | 0.83% [0.54, 1.28] | 100% [100, 100] | 9% [7, 11] | 4% [3, 6] |
+| synthetic default | top-32 | 50% | 39 | 0.67% [0.41, 1.08] | 100% [100, 100] | 69% [66, 72] | 18% [16, 20] |
+| synthetic default | top-64 | 0% | 64 | 0.17% [0.06, 0.43] | 100% [100, 100] | 100% [100, 100] | 55% [52, 58] |
+| synthetic default | all | 0% | 64 | 0.17% [0.06, 0.43] | 100% [100, 100] | 100% [100, 100] | 55% [52, 58] |
+| netuid1 (real) | top-16 | 93% | 27 | 0.55% [0.25, 1.18] | 100% [99, 100] | 18% [15, 23] | 9% [7, 12] |
+| netuid1 (real) | top-32 | 87% | 50 | 1.09% [0.63, 1.90] | 100% [99, 100] | 92% [89, 94] | 65% [60, 69] |
+| netuid1 (real) | top-64 | 74% | 90 | 0.73% [0.37, 1.43] | 100% [99, 100] | 100% [99, 100] | 91% [88, 94] |
+| netuid1 (real) | all | 0% | 245 | 0.18% [0.05, 0.66] | 100% [99, 100] | 100% [99, 100] | 100% [99, 100] |
+| netuid8 (real) | top-16 | 93% | 27 | 0.13% [0.04, 0.48] | 100% [99, 100] | 12% [10, 15] | 5% [3, 7] |
+| netuid8 (real) | top-32 | 87% | 50 | 0.87% [0.51, 1.48] | 100% [99, 100] | 88% [85, 90] | 42% [39, 46] |
+| netuid8 (real) | top-64 | 73% | 89 | 0.40% [0.18, 0.87] | 100% [99, 100] | 99% [98, 100] | 70% [66, 74] |
+| netuid8 (real) | all | 0% | 241 | 0.53% [0.27, 1.05] | 100% [99, 100] | 100% [99, 100] | 99% [98, 100] |
+| netuid19 (real) | top-16 | 93% | 27 | 0.92% [0.51, 1.63] | 100% [99, 100] | 16% [13, 19] | 8% [6, 11] |
+| netuid19 (real) | top-32 | 87% | 50 | 0.25% [0.09, 0.73] | 100% [99, 100] | 69% [65, 73] | 27% [23, 31] |
+| netuid19 (real) | top-64 | 74% | 90 | 0.42% [0.18, 0.97] | 100% [99, 100] | 95% [93, 97] | 57% [52, 61] |
+| netuid19 (real) | all | 0% | 244 | 0.92% [0.51, 1.63] | 100% [99, 100] | 100% [99, 100] | 93% [91, 95] |
 
-Reading: exact copies are flagged essentially always, with honest false positives at the calibrated ~1%-per-validator level or below (per-run any-flag rates of 2-18% reflect 11-24 validators per run at that per-validator rate). Detection degrades gracefully as copiers add disguise noise: at noise sigma 0.15 (about 40% of the honest observation noise 0.35) detection is still 100% everywhere, and at sigma 0.3 it is 98-100%. At sigma 0.5 — disguise noise larger than honest observation noise itself — the synthetic default (64 miners) drops to 51%, while the real-calibrated subnets (241-245 miners) still detect 100%: miner count, not validator count, sets the fingerprint's resolution. The synthetic sigma-0.5 regime is where multi-tempo accumulation earns its keep (Section 3: repeated tempos lift within-horizon detection to 100%). Real-calibrated subnets (245 miners, 11-15 validators) separate *better* than the synthetic default (64 miners): more miners concentrate the honest distance distribution (~1/sqrt(n_miners)), while the copy signal is unchanged. This complements the split-half finding from the checkpoint report: copied weights inflate validator agreement, so agreement-based monitoring misses free-riding, but the pairwise-distance fingerprint catches it because copiers share idiosyncratic noise they could not have produced independently.
+Leave-one-subnet-out threshold transfer among the real subnets (threshold calibrated on the row subnet, applied unchanged to the column subnet; TPR at copy noise sigma=0.3). Diagonal cells are the native operating points:
+
+| Calibrated on \ Tested on | netuid1 (real) | netuid8 (real) | netuid19 (real) |
+|---|---|---|---|
+| netuid1 (real) | FPR 0.18% [0.05, 0.66] / TPR 100% [99, 100] | FPR 0.40% [0.18, 0.87] / TPR 100% [99, 100] | FPR 0.33% [0.13, 0.85] / TPR 100% [99, 100] |
+| netuid8 (real) | FPR 0.36% [0.14, 0.93] / TPR 100% [99, 100] | FPR 0.53% [0.27, 1.05] / TPR 100% [99, 100] | FPR 0.58% [0.28, 1.20] / TPR 100% [99, 100] |
+| netuid19 (real) | FPR 0.36% [0.14, 0.93] / TPR 100% [99, 100] | FPR 0.73% [0.41, 1.31] / TPR 100% [99, 100] | FPR 0.92% [0.51, 1.63] / TPR 100% [99, 100] |
+
+Reading: on dense weights, exact-copy TPR measures 100-100% across subnets (CIs in the table; a point estimate of 100% means no misses in 100 runs, with the Wilson lower bound stating how much room remains), and sigma-0.3 TPR measures 100-100%. Held-out honest FPR measures 0.17-0.92% per validator, close to the cross-fit estimates, which is the check that the calibrated thresholds are not overfit to their calibration draws. At sigma 0.5 — disguise noise above the honest observation noise 0.35 — TPR is 55% on synthetic default, 100% on netuid1 (real), 99% on netuid8 (real), 93% on netuid19 (real): miner count sets the fingerprint's resolution, since more miners concentrate the honest distance distribution (~1/sqrt(n_miners)) while the copy signal is unchanged. Under top-16 sparsity the sigma-0.3 TPR measures 9% on synthetic default, 18% on netuid1 (real), 12% on netuid8 (real), 16% on netuid19 (real) with honest FPR 0.83% on synthetic default, 0.55% on netuid1 (real), 0.13% on netuid8 (real), 0.92% on netuid19 (real) — read those rows as the detector's sparse-regime operating limits, not as dense-regime performance. The mechanism is resolution, not calibration: at top-16 sparsity a pair carries only ~16-30 union coordinates, and top-k selection truncates the honest log-ratio spread (both validators conditioned on ranking the same miners highly), so the honest distance distribution widens toward the disguise-noise scale and the two overlap. Exact copies (sigma 0) stay detectable at every sparsity because support and values match exactly; noisy copies at extreme sparsity are where single-snapshot fingerprinting runs out of coordinates, and the multi-tempo accumulation in Section 3 is the compensating control. This complements the split-half finding from the checkpoint report: copied weights inflate validator agreement, so agreement-based monitoring misses free-riding, but the pairwise-distance fingerprint catches it because copiers share idiosyncratic noise they could not have produced independently.
 
 ## 3. Multi-tempo bond dynamics and sleeper detection (roadmap item 2)
 
-Minimal multi-tempo loop: bonds accumulate as an EMA (alpha = 0.2) of stake x agreement; dividends are paid from bonds. A median-stake sleeper validator scores honestly for 10 tempos, then copies the top-stake validator (exact, or with disguise noise). The Section 2 detector runs every tempo. 24 seeds per subnet, 30 tempos. Full numbers in `tempo_metrics.json`; chart in `chart_tempo.png`.
+Minimal multi-tempo loop: bonds accumulate as an EMA (alpha = 0.2) of stake x agreement; dividends are paid from bonds. A median-stake sleeper validator scores honestly for `sleep_until` tempos, then copies the current top-stake validator (exact, or with disguise noise). The Section 2 detector runs every tempo. 50 seeds per subnet, 30 tempos, sleep_until in {5, 10, 20}; the main table uses sleep_until = 10. Delays are reported as distributions (share flagged at delay 0, median, p95) with Wilson CIs on detection rates, not as bare means. Full numbers in `tempo_metrics.json`; chart in `chart_tempo.png`.
 
-| Subnet | Copy noise | Detected within horizon | Mean delay (tempos) | Redirected before flag (% of pool) | Redirected >1% in one tempo (runs / mean delay) | Cumulative redirected, 20 attack tempos (% of pool) | Sleeper dividend pre -> post (bond) |
-|---|---|---|---|---|---|---|---|
-| synthetic default | 0 | 100% | 0.0 | 0.67% | 67% / 6.4 | 13.7% | 2.71% -> 2.73% |
-| synthetic default | 0.15 | 100% | 0.0 | 0.60% | 79% / 5.7 | 13.6% | 2.71% -> 2.73% |
-| synthetic default | 0.3 | 100% | 0.0 | 0.62% | 75% / 5.9 | 13.9% | 2.71% -> 2.74% |
-| synthetic default | 0.5 | 100% | 0.2 | 0.84% | 83% / 5.0 | 14.5% | 2.71% -> 2.74% |
-| netuid1 (real) | 0 | 100% | 0.0 | 0.10% | 4% / 0.0 | 1.9% | 0.46% -> 0.46% |
-| netuid1 (real) | 0.15 | 100% | 0.0 | 0.10% | 4% / 0.0 | 1.9% | 0.46% -> 0.46% |
-| netuid1 (real) | 0.3 | 100% | 0.0 | 0.10% | 4% / 0.0 | 2.0% | 0.46% -> 0.46% |
-| netuid1 (real) | 0.5 | 100% | 0.0 | 0.12% | 4% / 0.0 | 2.2% | 0.46% -> 0.46% |
-| netuid8 (real) | 0 | 100% | 0.0 | 0.04% | 0% / never | 0.5% | 0.13% -> 0.13% |
-| netuid8 (real) | 0.15 | 100% | 0.0 | 0.05% | 0% / never | 0.5% | 0.13% -> 0.13% |
-| netuid8 (real) | 0.3 | 100% | 0.0 | 0.05% | 0% / never | 0.5% | 0.13% -> 0.13% |
-| netuid8 (real) | 0.5 | 100% | 0.0 | 0.05% | 0% / never | 0.6% | 0.13% -> 0.13% |
-| netuid19 (real) | 0 | 100% | 0.0 | 0.18% | 8% / 0.0 | 3.2% | 0.41% -> 0.41% |
-| netuid19 (real) | 0.15 | 100% | 0.0 | 0.16% | 8% / 0.0 | 2.9% | 0.41% -> 0.41% |
-| netuid19 (real) | 0.3 | 100% | 0.0 | 0.17% | 8% / 0.0 | 2.9% | 0.41% -> 0.41% |
-| netuid19 (real) | 0.5 | 100% | 0.0 | 0.18% | 8% / 0.0 | 3.0% | 0.41% -> 0.41% |
+| Subnet | Copy noise | Detected in horizon [CI] | Delay 0 share | Median / p95 delay | Redirected before flag (% of pool) | Redirected >1% in one tempo (runs / mean delay) | Cumulative redirected over attack tempos (% of pool) | Sleeper dividend pre -> post (bond) |
+|---|---|---|---|---|---|---|---|---|
+| synthetic default | 0 | 100% [93, 100] | 100% | 0 / 0 | 0.70% | 62% / 4.9 | 13.7% | 2.71% -> 2.74% |
+| synthetic default | 0.15 | 100% [93, 100] | 100% | 0 / 0 | 0.65% | 66% / 4.9 | 13.6% | 2.71% -> 2.74% |
+| synthetic default | 0.3 | 100% [93, 100] | 100% | 0 / 0 | 0.65% | 62% / 5.1 | 13.8% | 2.71% -> 2.74% |
+| synthetic default | 0.5 | 100% [93, 100] | 76% | 0 / 1 | 0.87% | 68% / 4.4 | 14.3% | 2.71% -> 2.74% |
+| netuid1 (real) | 0 | 100% [93, 100] | 100% | 0 / 0 | 0.09% | 2% / 0.0 | 1.8% | 0.43% -> 0.44% |
+| netuid1 (real) | 0.15 | 100% [93, 100] | 100% | 0 / 0 | 0.09% | 2% / 0.0 | 1.8% | 0.43% -> 0.44% |
+| netuid1 (real) | 0.3 | 100% [93, 100] | 100% | 0 / 0 | 0.10% | 2% / 0.0 | 1.9% | 0.43% -> 0.44% |
+| netuid1 (real) | 0.5 | 100% [93, 100] | 100% | 0 / 0 | 0.11% | 2% / 0.0 | 2.1% | 0.43% -> 0.44% |
+| netuid8 (real) | 0 | 100% [93, 100] | 100% | 0 / 0 | 0.03% | 0% / never | 0.4% | 0.13% -> 0.13% |
+| netuid8 (real) | 0.15 | 100% [93, 100] | 100% | 0 / 0 | 0.03% | 0% / never | 0.4% | 0.13% -> 0.13% |
+| netuid8 (real) | 0.3 | 100% [93, 100] | 100% | 0 / 0 | 0.03% | 0% / never | 0.4% | 0.13% -> 0.13% |
+| netuid8 (real) | 0.5 | 100% [93, 100] | 100% | 0 / 0 | 0.04% | 0% / never | 0.5% | 0.13% -> 0.13% |
+| netuid19 (real) | 0 | 100% [93, 100] | 100% | 0 / 0 | 0.16% | 8% / 0.0 | 3.0% | 0.53% -> 0.53% |
+| netuid19 (real) | 0.15 | 100% [93, 100] | 100% | 0 / 0 | 0.14% | 8% / 0.0 | 2.8% | 0.53% -> 0.53% |
+| netuid19 (real) | 0.3 | 100% [93, 100] | 100% | 0 / 0 | 0.15% | 8% / 0.0 | 2.8% | 0.53% -> 0.53% |
+| netuid19 (real) | 0.5 | 100% [93, 100] | 100% | 0 / 0 | 0.16% | 8% / 0.0 | 3.0% | 0.53% -> 0.53% |
 
-Reading: the sleeper is flagged in the first tempo after the switch at every noise level up to 0.3, on every subnet — bond accumulation buys it nothing, because the fingerprint does not care how long the validator behaved before. Even at noise 0.5 the mean delay is 0.0-0.25 tempos (max 2), and within-horizon detection is 100% everywhere: repeated tempos accumulate independent detection chances, which is exactly what lifts the synthetic default's sigma-0.5 case from 51% single-snapshot detection (Section 2) to certain detection within a few tempos. A single median-stake sleeper redirects little per tempo — on the real subnets its redirected share exceeds 1% of the pool in at most 8% of runs (its dividend share is only 0.13-0.46%), while on the synthetic default it crosses 1% in 67-83% of runs after a mean of about 5-6 tempos; cumulative redirection over 20 attack tempos reaches ~14% of one pool on the synthetic default and 0.5-3.2% on the real subnets, all of it preventable by acting on the first flag. Bonds do not punish the switch economically: copying the leader keeps agreement with consensus high, so the sleeper's bond dividend after the switch stays at its honest level — under this dividend proxy, free-riding is not self-deterring, and detection (or scoring validators against realized miner quality rather than consensus agreement) has to do the work.
+Sleep-duration sensitivity (copy noise 0.3): longer honest runways build more bond but do not change the fingerprint, so delay should be read against the horizon left after the switch:
+
+| Subnet | sleep_until | Detected [CI] | Delay 0 share | Median delay |
+|---|---|---|---|---|
+| synthetic default | 5 | 100% [93, 100] | 100% | 0 |
+| synthetic default | 10 | 100% [93, 100] | 100% | 0 |
+| synthetic default | 20 | 100% [93, 100] | 100% | 0 |
+| netuid1 (real) | 5 | 100% [93, 100] | 100% | 0 |
+| netuid1 (real) | 10 | 100% [93, 100] | 100% | 0 |
+| netuid1 (real) | 20 | 100% [93, 100] | 100% | 0 |
+| netuid8 (real) | 5 | 100% [93, 100] | 100% | 0 |
+| netuid8 (real) | 10 | 100% [93, 100] | 100% | 0 |
+| netuid8 (real) | 20 | 100% [93, 100] | 100% | 0 |
+| netuid19 (real) | 5 | 100% [93, 100] | 100% | 0 |
+| netuid19 (real) | 10 | 100% [93, 100] | 100% | 0 |
+| netuid19 (real) | 20 | 100% [93, 100] | 100% | 0 |
+
+Leader-switch variant (top-stake role passes to the second validator at tempo 15; the sleeper copies whoever currently leads, sleep_until = 10):
+
+| Subnet | Copy noise | Detected [CI] | Delay 0 share | Median / p95 delay |
+|---|---|---|---|---|
+| synthetic default | 0 | 100% [93, 100] | 100% | 0 / 0 |
+| synthetic default | 0.3 | 100% [93, 100] | 100% | 0 / 0 |
+| netuid1 (real) | 0 | 100% [93, 100] | 100% | 0 / 0 |
+| netuid1 (real) | 0.3 | 100% [93, 100] | 100% | 0 / 0 |
+| netuid8 (real) | 0 | 100% [93, 100] | 100% | 0 / 0 |
+| netuid8 (real) | 0.3 | 100% [93, 100] | 100% | 0 / 0 |
+| netuid19 (real) | 0 | 100% [93, 100] | 100% | 0 / 0 |
+| netuid19 (real) | 0.3 | 100% [93, 100] | 100% | 0 / 0 |
+
+Bond-penalty counterfactuals (same runs, sleep_until = 10): the sleeper's total post-switch dividend under the baseline bond rule vs a halved paid dividend from its first flag vs a bond reset at its first flag. The loss columns price the deterrence a penalty adds beyond detection itself:
+
+| Subnet | Copy noise | Dividend total: baseline | halved | reset | Loss halved | Loss reset |
+|---|---|---|---|---|---|---|
+| synthetic default | 0 | 0.547 | 0.278 | 0.325 | 49% | 41% |
+| synthetic default | 0.15 | 0.547 | 0.278 | 0.325 | 49% | 41% |
+| synthetic default | 0.3 | 0.548 | 0.278 | 0.325 | 49% | 41% |
+| synthetic default | 0.5 | 0.548 | 0.282 | 0.330 | 49% | 40% |
+| netuid1 (real) | 0 | 0.087 | 0.044 | 0.036 | 49% | 59% |
+| netuid1 (real) | 0.15 | 0.087 | 0.044 | 0.036 | 49% | 59% |
+| netuid1 (real) | 0.3 | 0.087 | 0.044 | 0.036 | 49% | 59% |
+| netuid1 (real) | 0.5 | 0.087 | 0.044 | 0.036 | 49% | 58% |
+| netuid8 (real) | 0 | 0.026 | 0.013 | 0.011 | 50% | 59% |
+| netuid8 (real) | 0.15 | 0.026 | 0.013 | 0.011 | 50% | 59% |
+| netuid8 (real) | 0.3 | 0.026 | 0.013 | 0.011 | 50% | 59% |
+| netuid8 (real) | 0.5 | 0.026 | 0.013 | 0.011 | 50% | 59% |
+| netuid19 (real) | 0 | 0.107 | 0.054 | 0.044 | 49% | 58% |
+| netuid19 (real) | 0.15 | 0.106 | 0.054 | 0.044 | 49% | 58% |
+| netuid19 (real) | 0.3 | 0.107 | 0.054 | 0.044 | 49% | 58% |
+| netuid19 (real) | 0.5 | 0.107 | 0.054 | 0.044 | 49% | 58% |
+
+Source attribution at the first flag (sleep_until = 10): stake attribution is the detector's rule (highest-stake cluster member); temporal attribution names the member whose own weights moved least since the previous tempo:
+
+| Subnet | Copy noise | Stake attribution [CI] | Temporal attribution [CI] |
+|---|---|---|---|
+| synthetic default | 0 | 100% [93, 100] | 54% [40, 67] |
+| synthetic default | 0.15 | 100% [93, 100] | 60% [46, 72] |
+| synthetic default | 0.3 | 100% [93, 100] | 84% [71, 92] |
+| synthetic default | 0.5 | 100% [93, 100] | 100% [93, 100] |
+| netuid1 (real) | 0 | 100% [93, 100] | 48% [35, 61] |
+| netuid1 (real) | 0.15 | 100% [93, 100] | 86% [74, 93] |
+| netuid1 (real) | 0.3 | 100% [93, 100] | 100% [93, 100] |
+| netuid1 (real) | 0.5 | 100% [93, 100] | 100% [93, 100] |
+| netuid8 (real) | 0 | 100% [93, 100] | 44% [31, 58] |
+| netuid8 (real) | 0.15 | 100% [93, 100] | 70% [56, 81] |
+| netuid8 (real) | 0.3 | 100% [93, 100] | 100% [93, 100] |
+| netuid8 (real) | 0.5 | 100% [93, 100] | 100% [93, 100] |
+| netuid19 (real) | 0 | 100% [93, 100] | 66% [52, 78] |
+| netuid19 (real) | 0.15 | 100% [93, 100] | 88% [76, 94] |
+| netuid19 (real) | 0.3 | 100% [93, 100] | 98% [90, 100] |
+| netuid19 (real) | 0.5 | 100% [93, 100] | 100% [93, 100] |
+
+Reading: across subnets and noise levels at sleep_until = 10, the sleeper is flagged in the switch tempo itself in 76-100% of runs, and within the 30-tempo horizon in 100-100% (CIs in the table; point estimates of 100% mean no misses in 50 runs, with the Wilson lower bound stating the remaining room). Bond accumulation buys the sleeper nothing against the fingerprint, because the detector reads only the current weight matrix. Repeated tempos accumulate independent detection chances, which is what lifts weak single-snapshot regimes (Section 2) toward certain detection within a few tempos; the delay CDFs in the metrics show the accumulation tempo by tempo. A single median-stake sleeper redirects little per tempo on the real subnets, where its dividend share is small, and more on the synthetic default; cumulative redirection over the attack tempos is preventable by acting on the first flag. Bonds alone do not punish the switch economically: copying the leader keeps agreement with consensus high, so the sleeper's bond dividend after the switch stays near its honest level. The penalty counterfactuals price the fix: halving the paid dividend from the first flag removes 49-50% of the sleeper's post-switch dividend total, and a bond reset removes 40-59% — detection finds the free-rider, but only a dividend consequence makes free-riding stop paying.
 
 ## Reproduce
 
 ```bash
-python -m lab.cli final --outdir examples-mechanism
+pip install -r requirements.lock
+python -m lab.cli reproduce
 ```
 
-Seed schemes are recorded in each metrics JSON. Runtime is a few minutes on a laptop.
+`reproduce` reruns this whole suite into `examples-mechanism/`, rewrites `requirements.lock` with the exact numpy/matplotlib versions in use, and prints per-part runtimes. `python -m lab.cli final --outdir examples-mechanism` runs the same suite without the lockfile step.
+
+Seed schemes: mechanism: honest 20000+seed, sybil 30000+100*seed+k, collusion 40000+seed (common random numbers across kappa); detection: calibration honest 50000+seed, held-out honest 70000+seed, copy draws 60000+seed (calibration and test seeds disjoint); tempo: 80000+seed per run. Bootstrap resampling uses fixed seeds 99001-99003 (lab/stats.py, lab/mechanism.py).
+
+Measured runtime for this report: mechanism 19s, detection 54s, tempo 211s, total 284s on the producing machine. Every number is seed-reproducible from the schemes above; the metrics JSONs record the seed lists actually used.
