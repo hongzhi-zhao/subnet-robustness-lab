@@ -1092,6 +1092,9 @@ def report_section(results: dict, transfer: dict | None = None) -> str:
              for l, res in results.items()}
     fprs = [res["honest_false_positives"]["per_validator_rate"]
             for res in results.values()]
+    any_flags = [res["honest_false_positives"]["per_run_any_flag_rate"]
+                 for res in results.values()]
+    n_vals = [res["params"]["n_validators"] for res in results.values()]
     sparse16 = {l: res["sparse_stress"]["16"]["detection_by_sigma"]["0.3"]
                 ["detection_rate"] for l, res in results.items()}
     sparse16_fp = {l: res["sparse_stress"]["16"]["honest_false_positives"]
@@ -1108,7 +1111,16 @@ def report_section(results: dict, transfer: dict | None = None) -> str:
         f"{100 * max(fprs):.2f}% per validator, close to the "
         f"cross-fit estimates, which is the check that the "
         f"calibrated thresholds are not overfit to their "
-        f"calibration draws. At sigma 0.5 — disguise noise above "
+        f"calibration draws. At the run level, at least one "
+        f"honest validator is flagged in "
+        f"{100 * min(any_flags):.0f}-{100 * max(any_flags):.0f}% "
+        f"of held-out runs (per-run any-flag, table above): with "
+        f"{min(n_vals)}-{max(n_vals)} validators per subnet, a "
+        f"single-tempo flag is a screening signal that needs a "
+        f"confirmation step before it can support a penalty, and "
+        f"Section 4's multi-tempo accumulation is that "
+        f"confirmation step, measured directly. At sigma 0.5 — "
+        f"disguise noise above "
         f"the honest observation noise 0.35 — TPR is "
         + ", ".join(f"{100 * v:.0f}% on {l}" for l, v in det05.items())
         + ": miner count sets the fingerprint's resolution, since "
@@ -1131,8 +1143,8 @@ def report_section(results: dict, transfer: dict | None = None) -> str:
         "every sparsity because support and values match "
         "exactly; noisy copies at extreme sparsity are where "
         "single-snapshot fingerprinting runs out of coordinates, "
-        "and the multi-tempo accumulation in Section 3 is the "
-        "compensating control. "
+        "and Section 4 measures the compensating control "
+        "directly, under the same top-16 sparsity. "
         "This complements the split-half finding from the "
         "checkpoint report: copied weights inflate validator "
         "agreement, so agreement-based monitoring misses "

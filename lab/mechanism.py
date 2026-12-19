@@ -631,6 +631,22 @@ def report_section(results: dict) -> str:
             real_gains.append(max(f125, f15) - f1)
     gain_txt = (f"{min(real_gains):+.3f} to {max(real_gains):+.3f}"
                 if real_gains else "n/a")
+    # Near-tied kappa sets: subnets whose selection-stability winner
+    # is below 100%, with the full winning-frequency split.
+    near_tied = []
+    for label, res in results.items():
+        kf = (res["recommendation"].get("bootstrap", {})
+              .get("selection_stability", {}).get("kappa_frequency", {}))
+        if kf and max(kf.values()) < 0.999:
+            split = " / ".join(
+                f"kappa={k} {100 * v:.0f}%"
+                for k, v in sorted(kf.items(), key=lambda kv: -kv[1]))
+            near_tied.append(f"{label}: {split}")
+    near_tied_txt = (f" The near-tied sets here are "
+                     f"{'; '.join(near_tied)}."
+                     if near_tied else
+                     " No subnet here is near-tied: every "
+                     "recommended kappa wins 100% of resamples.")
     lines += [
         "",
         "Designer takeaway, conditional on this grid and model: the "
@@ -658,7 +674,8 @@ def report_section(results: dict) -> str:
         "assumed), or both — kappa cannot substitute. Where a "
         "selection-stability frequency is well below 100%, read "
         "the recommended kappa as one of a near-tied set rather "
-        "than a uniquely identified optimum.",
+        "than a uniquely identified optimum."
+        + near_tied_txt,
         "",
     ]
     return "\n".join(lines)

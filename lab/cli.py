@@ -30,7 +30,8 @@ def main(argv=None) -> int:
 
     p_final = sub.add_parser(
         "final", help="mechanism search + detection pack + multi-tempo "
-                      "sleeper analysis (synthetic + real netuid 1/8/19)")
+                      "sleeper analysis + sparse-regime accumulation "
+                      "(synthetic + real netuid 1/8/19)")
     p_final.add_argument("--outdir", default="examples-mechanism")
 
     p_rep = sub.add_parser(
@@ -60,9 +61,12 @@ def main(argv=None) -> int:
         print(f"Mechanism metrics: {out['mechanism']['metrics']}")
         print(f"Detection metrics: {out['detection']['metrics']}")
         print(f"Tempo metrics:     {out['tempo']['metrics']}")
+        print(f"Sparse tempo metrics: {out['sparse_tempo']['metrics']}")
         print(f"Runtime: mechanism {t['mechanism_s']:.0f}s, "
               f"detection {t['detection_s']:.0f}s, "
-              f"tempo {t['tempo_s']:.0f}s, total {t['total_s']:.0f}s")
+              f"tempo {t['tempo_s']:.0f}s, "
+              f"sparse tempo {t['sparse_tempo_s']:.0f}s, "
+              f"total {t['total_s']:.0f}s")
         print(f"Seed schemes: {final.SEED_SCHEMES}")
         return 0
 
@@ -72,6 +76,7 @@ def main(argv=None) -> int:
         print(f"Mechanism metrics: {out['mechanism']['metrics']}")
         print(f"Detection metrics: {out['detection']['metrics']}")
         print(f"Tempo metrics:     {out['tempo']['metrics']}")
+        print(f"Sparse tempo metrics: {out['sparse_tempo']['metrics']}")
         return 0
 
     if args.cmd == "run":
